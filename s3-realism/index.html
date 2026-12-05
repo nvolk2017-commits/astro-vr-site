@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ru" data-palette="amber">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASTRO VR — выездной VR на праздники и мероприятия в Москве</title>
+<meta name="description" content="Привозим VR-праздник туда, где удобно вам: автономные шлемы, собственные игры ASTRO Games и Майнкрафт VR, оператор и монтаж за 15 минут. День рождения от 29 900 ₽.">
+<meta name="theme-color" content="#0c0906">
+<script>try{var p=new URLSearchParams(location.search).get('p')||localStorage.getItem('astro-palette');if(p)document.documentElement.dataset.palette=p}catch(e){}</script>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/palettes.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"../shared/vendor/three.module.min.js","three/addons/":"../shared/vendor/jsm/"}}</script>
+<link rel="preload" as="image" href="../shared/img/lobby.webp" fetchpriority="high">
+<link rel="modulepreload" href="../shared/vendor/three.module.min.js">
+<link rel="modulepreload" href="../shared/hero3d.js">
+<link rel="modulepreload" href="../shared/vendor/jsm/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="../shared/vendor/jsm/loaders/DRACOLoader.js">
+<link rel="modulepreload" href="../shared/vendor/jsm/environments/RoomEnvironment.js">
+<link rel="preload" as="fetch" href="../shared/models/cat.glb" crossorigin fetchpriority="high">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#about">К содержанию</a>
+
+<!-- Сцена во весь экран: слои собирает main.js, по одному на раздел -->
+<div class="backdrop" id="backdrop" aria-hidden="true"></div>
+<canvas class="stage" id="stage" aria-hidden="true"></canvas>
+
+<header class="bar" id="bar">
+  <a class="bar__logo" href="#top" aria-label="ASTRO VR, в начало">ASTRO <span>VR</span></a>
+  <a class="bar__phone" href="tel:+79260270026">+7 926 027 00 26</a>
+  <a class="btn btn--accent bar__cta" href="#calc">Рассчитать праздник</a>
+  <button class="bar__menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu"><span data-icon="menu"></span><span class="bar__menu-text">Разделы</span></button>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav class="panel menu__panel" aria-label="Разделы сайта" data-navlist></nav>
+</div>
+
+<main>
+  <!-- 1. Первый экран: «экранная» карточка с чистой сценой, герои на разной глубине, матовое меню -->
+  <section class="pin top" id="top" data-scene="lobby.webp" data-pin="2.2" data-pin-m="1.5">
+    <div class="pin__stage top__stage">
+      <img class="near near--a" src="../shared/img/m-alien-jump.webp" alt="" width="851" height="1178" data-near="1.6">
+      <img class="near near--b" src="../shared/img/m-bunny-jump.webp" alt="" width="775" height="1200" data-near="0.9">
+      <div class="top__grid">
+        <article class="screen top__screen" id="topScreen">
+          <div class="screen__scene"><img id="topImg" src="../shared/img/lobby.webp" alt="Лобби «Галактических каникул»: купол над планетой, где игроки собираются перед раундом" width="1920" height="1080"></div>
+          <div class="screen__body">
+            <h1 class="screen__title">Выездной VR&#8209;праздник</h1>
+            <p class="screen__text">Привозим шлемы, свои игры и оператора туда, где удобно вам. Москва, от 4&nbsp;м², монтаж за 15 минут</p>
+            <a class="slide" href="#about" id="slide">
+              <span class="slide__knob" data-icon="arrow-right"></span>
+              <span class="slide__text">Листайте, чтобы начать</span>
+              <span class="slide__end" data-icon="chevrons-right"></span>
+            </a>
+          </div>
+        </article>
+        <div class="top__air" id="slotTop" aria-hidden="true"></div>
+        <nav class="panel top__panel" aria-label="Разделы сайта" data-navlist></nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Что такое выезд -->
+  <section class="sect" id="about" data-scene="fam-02.webp" data-pos="50% 30%">
+    <header class="air" data-air>
+      <img class="rm-mascot" src="../shared/img/m-alien-pose.webp" alt="" width="460" height="1300" loading="lazy">
+      <div class="air__text">
+        <h2 class="air__title">Играем там, где удобно вам</h2>
+        <p class="air__lead" data-text="about"></p>
+      </div>
+    </header>
+    <div class="sect__body sect__body--r" data-body>
+      <div class="about">
+        <dl class="facts panel" id="facts"></dl>
+        <div class="panel about__inc">
+          <h3 class="label">Что входит в выезд</h3>
+          <ul class="ticks" id="included"></ul>
+        </div>
+        <div class="panel about__clients">
+          <h3 class="label">С нами уже играли</h3>
+          <ul class="chips" id="clients"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3–5. Раздел «ASTRO Games»: шесть миров, «Галактические каникулы» (8 игр) и трейлер -->
+  <div id="astro-games">
+  <!-- 3. ASTRO Games: шесть миров, сцена меняется от прокрутки -->
+  <section class="sect" id="ag-worlds" data-scene="ag-w1.webp">
+    <header class="air air--flip" data-air>
+      <img class="near near--c" src="../shared/img/m-octopus-jump.webp" alt="" width="793" height="1200" loading="lazy" data-near="1.3">
+      <img class="rm-mascot" src="../shared/img/m-octopus-pose.webp" alt="" width="460" height="1300" loading="lazy">
+      <div class="air__text">
+        <h2 class="air__title">ASTRO Games</h2>
+        <p class="air__lead" data-text="astro"></p>
+      </div>
+    </header>
+    <div class="pin worlds" id="worlds" data-pin="4.2" data-pin-m="3.6">
+      <div class="pin__stage worlds__stage">
+        <div class="worlds__grid">
+          <article class="screen worlds__screen" id="worldScreen" aria-live="polite">
+            <div class="screen__scene" id="worldImgs"></div>
+            <div class="screen__body" id="worldBody"></div>
+          </article>
+          <div class="worlds__air" id="slotWorld" aria-hidden="true"></div>
+          <div class="panel worlds__panel">
+            <h3 class="label">Шесть миров</h3>
+            <ul class="rows" id="worldList"></ul>
+            <h3 class="label label--gap">В программе</h3>
+            <ul class="mini" id="worldProgram"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sect__body sect__body--l" data-body>
+      <dl class="facts panel" id="agFacts"></dl>
+      <div class="formats" id="formats"></div>
+    </div>
+  </section>
+
+  <!-- 4. «Галактические каникулы»: восемь экранов на дуге, в фокусе один -->
+  <section class="sect" id="kanikuly" data-scene="ka-main.webp" data-pos="70% 50%">
+    <div class="pin reel" id="reel" data-pin="4.6" data-pin-m="4.2">
+      <div class="pin__stage reel__stage">
+        <header class="reel__head">
+          <div>
+            <h2 class="h2">Галактические каникулы</h2>
+            <p class="lead" data-text="kanikuly"></p>
+          </div>
+          <dl class="reel__facts" id="kanFacts"></dl>
+        </header>
+        <div class="reel__view">
+          <ol class="reel__track" id="reelTrack"></ol>
+        </div>
+        <div class="reel__foot">
+          <span class="reel__bar"><i id="reelBar"></i></span>
+          <span class="reel__count" id="reelCount">01 / 08</span>
+          <span class="reel__teams" id="reelTeams"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Трейлер: экран вырастает до края окна, кадры идут от прокрутки -->
+  <section class="pin film" id="trailer" data-scene="ka-cover.webp" data-pin="2.4" data-pin-m="1.6">
+    <div class="pin__stage film__stage">
+      <div class="film__screen" id="filmScreen">
+        <img class="film__poster" id="filmPoster" src="../shared/img/trailer-poster.webp" alt="Кадр трейлера «Галактические каникулы»" width="1600" height="900" loading="lazy">
+        <canvas id="filmCanvas" width="1280" height="720" aria-label="Кадры трейлера «Галактические каникулы»" role="img"></canvas>
+        <div class="film__cap" id="filmCap">
+          <h2 class="h3">Трейлер за одну минуту</h2>
+          <p>Семья надевает шлемы, становится героями и проходит все восемь игр</p>
+          <button class="btn btn--accent" type="button" id="filmPlay"><span data-icon="play"></span>Смотреть со звуком</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- 6. Майнкрафт VR -->
+  <section class="sect" id="minecraft" data-scene="mcq-hero.webp">
+    <header class="air" data-air>
+      <img class="rm-mascot" src="../shared/img/m-bunny-pose.webp" alt="" width="460" height="1300" loading="lazy">
+      <div class="air__text">
+        <h2 class="air__title">Майнкрафт VR</h2>
+        <p class="air__lead" data-text="minecraft"></p>
+      </div>
+    </header>
+    <div class="sect__body sect__body--r" data-body>
+      <dl class="facts panel" id="mcFacts"></dl>
+      <div class="quests">
+        <div class="panel quests__panel">
+          <h3 class="label">Семь сюжетных квестов</h3>
+          <ul class="rows" id="questList"></ul>
+        </div>
+        <article class="screen quests__screen" id="questScreen" aria-live="polite">
+          <div class="screen__scene"><img id="questImg" src="../shared/img/mcq-q1-key.webp" alt="" width="1600" height="900" loading="lazy"></div>
+          <div class="screen__body" id="questBody"></div>
+        </article>
+      </div>
+      <h3 class="h3 modes__title">Три соревновательных режима</h3>
+      <div class="modes" id="modes"></div>
+    </div>
+  </section>
+
+  <!-- 7. VR-игры (черновой список) -->
+  <section class="sect" id="vr-games" data-scene="ka-cover.webp" data-pos="80% 50%">
+    <header class="air air--flip" data-air>
+      <img class="near near--d" src="../shared/img/m-cat-jump.webp" alt="" width="870" height="1200" loading="lazy" data-near="1.2">
+      <img class="rm-mascot" src="../shared/img/m-cat-pose.webp" alt="" width="460" height="1300" loading="lazy">
+      <div class="air__text">
+        <h2 class="air__title">VR-игры</h2>
+        <p class="air__lead" data-text="vr"></p>
+      </div>
+    </header>
+    <div class="sect__body sect__body--l" data-body>
+      <div class="panel vr">
+        <p class="draft" id="vrDraft"></p>
+        <ul class="vr__list" id="vrList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Товары -->
+  <section class="sect" id="products" data-scene="fam-01.webp" data-pos="50% 30%">
+    <header class="air" data-air>
+      <img class="rm-mascot" src="../shared/img/m-alien-front.webp" alt="" width="460" height="1300" loading="lazy">
+      <div class="air__text">
+        <h2 class="air__title">Товары</h2>
+        <p class="air__lead" data-text="products"></p>
+      </div>
+    </header>
+    <div class="sect__body sect__body--r" data-body>
+      <div class="goods" id="goods"></div>
+    </div>
+  </section>
+
+  <!-- 9. Калькулятор -->
+  <section class="sect" id="calc" data-scene="lobby.webp" data-pos="50% 20%">
+    <header class="air air--short" data-air>
+      <div class="air__text">
+        <h2 class="air__title">Калькулятор тарифов</h2>
+        <p class="air__lead">Выберите формат, число гостей и время. Покажем подходящий тариф и цену «от», точную сумму посчитает менеджер</p>
+      </div>
+    </header>
+    <div class="sect__body sect__body--r" data-body>
+      <div class="panel calc">
+        <form class="calc__form" id="calcForm" onsubmit="return false">
+          <fieldset class="field">
+            <legend class="label">Формат</legend>
+            <div class="seg" id="calcType">
+              <label><input type="radio" name="type" value="birthday" checked><span>День рождения</span></label>
+              <label><input type="radio" name="type" value="corporate"><span>Корпоратив</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label class="label" for="calcGuests">Гостей</label>
+            <div class="range">
+              <input type="range" id="calcGuests" min="4" max="300" step="1" value="12">
+              <output id="calcGuestsOut" for="calcGuests">12</output>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label" id="calcHoursLabel">Сколько часов</span>
+            <div class="stepper" role="group" aria-labelledby="calcHoursLabel">
+              <button type="button" id="hoursMinus" aria-label="Меньше часов"><span data-icon="minus"></span></button>
+              <output id="calcHours" aria-live="polite">2 часа</output>
+              <button type="button" id="hoursPlus" aria-label="Больше часов"><span data-icon="plus"></span></button>
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend class="label">Программа</legend>
+            <div class="seg seg--3" id="calcProgram"></div>
+          </fieldset>
+        </form>
+        <div class="calc__result" id="calcResult" aria-live="polite"></div>
+        <div class="calc__all">
+          <h3 class="label">Все тарифы, минимум 2 часа</h3>
+          <ul class="tariffs" id="tariffs"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Статьи, вопросы, агентствам -->
+  <section class="sect" id="articles" data-scene="ka-versus.webp">
+    <header class="air air--flip air--short" data-air>
+      <img class="rm-mascot" src="../shared/img/m-bunny-front.webp" alt="" width="460" height="1300" loading="lazy">
+      <div class="air__text">
+        <h2 class="air__title">Статьи</h2>
+        <p class="air__lead">Пишем о VR простыми словами: как выбрать шлем, во что играть и как устроить праздник</p>
+      </div>
+    </header>
+    <div class="sect__body sect__body--l" data-body>
+      <div class="reads">
+        <div class="panel reads__list">
+          <ul class="posts" id="posts"></ul>
+        </div>
+        <div class="reads__side">
+          <div class="panel">
+            <h3 class="label">Частые вопросы</h3>
+            <div class="faq" id="faq"></div>
+          </div>
+          <div class="panel partner" id="partner"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="contacts" data-scene="lobby.webp" data-pos="50% 40%" data-air>
+  <div class="foot__in">
+    <div class="foot__text">
+      <h2 class="air__title">Привезём праздник туда, где удобно вам</h2>
+      <p class="air__lead">Дом, офис, школа, ресторан, летом улица. Хватит четырёх квадратных метров</p>
+      <div class="foot__acts">
+        <a class="btn btn--accent" href="#calc">Рассчитать праздник</a>
+        <a class="foot__phone" href="tel:+79260270026">+7 926 027 00 26</a>
+      </div>
+      <p class="foot__links" id="footLinks"></p>
+    </div>
+    <div class="foot__air" id="slotFoot" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="foot__legal">
+    <p id="legal"></p>
+    <p id="copy"></p>
+  </div>
+</footer>
+</body>
+</html>

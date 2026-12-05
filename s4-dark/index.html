@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ru" data-palette="lime">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASTRO VR — выездной VR на праздники и мероприятия в Москве</title>
+<meta name="description" content="Привозим VR-праздник туда, где удобно вам: автономные шлемы, собственные игры ASTRO Games и Майнкрафт VR, оператор и монтаж за 15 минут. День рождения от 29 900 ₽.">
+<meta name="theme-color" content="#0a0c0a">
+<script>try{var p=new URLSearchParams(location.search).get('p')||localStorage.getItem('astro-palette');if(p)document.documentElement.dataset.palette=p}catch(e){}</script>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/palettes.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"../shared/vendor/three.module.min.js","three/addons/":"../shared/vendor/jsm/"}}</script>
+<link rel="preload" as="image" href="../shared/img/m-cat-front.webp" fetchpriority="high">
+<link rel="modulepreload" href="../shared/vendor/three.module.min.js">
+<link rel="modulepreload" href="../shared/hero3d.js">
+<link rel="modulepreload" href="../shared/vendor/jsm/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="../shared/vendor/jsm/loaders/DRACOLoader.js">
+<link rel="modulepreload" href="../shared/vendor/jsm/environments/RoomEnvironment.js">
+<link rel="preload" as="fetch" href="../shared/models/cat.glb" crossorigin fetchpriority="high">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#astro-games">К содержанию</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="ASTRO VR, в начало">
+    <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="16" cy="16" r="5" fill="currentColor" stroke="none"/><ellipse cx="16" cy="16" rx="13" ry="6" transform="rotate(-28 16 16)"/></svg></span>
+    <span class="logo__text"><b>ASTRO VR</b><small>Выездной VR · Москва</small></span>
+  </a>
+  <nav class="nav__pills" aria-label="Разделы">
+    <a href="#astro-games">ASTRO Games</a>
+    <a href="#minecraft">Майнкрафт VR</a>
+    <a href="#vr-games">VR-игры</a>
+    <a href="#products">Товары</a>
+    <a href="#articles">Статьи</a>
+  </nav>
+  <a class="nav__phone" href="tel:+79260270026">+7 926 027 00 26</a>
+  <a class="btn btn--acc nav__cta" href="#calc"><span class="nav__cta-long">Рассчитать праздник</span><span class="nav__cta-short">Рассчитать</span></a>
+  <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+  </button>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Разделы, мобильное меню">
+    <a href="#astro-games">ASTRO Games</a>
+    <a href="#minecraft">Майнкрафт VR</a>
+    <a href="#vr-games">VR-игры</a>
+    <a href="#products">Товары</a>
+    <a href="#calc">Калькулятор</a>
+    <a href="#articles">Статьи</a>
+    <a href="tel:+79260270026">+7 926 027 00 26</a>
+  </nav>
+</div>
+
+<main>
+  <!-- Закреплённая сцена: герой в луче, четыре главы, свет меняет цвет -->
+  <section class="beam" id="top" aria-label="ASTRO VR: что привозим">
+    <div class="beam__pin">
+      <div class="beam__copy">
+        <div class="pills" id="beamPills" role="group" aria-label="Главы сцены"></div>
+        <div class="beam__panels" id="beamPanels">
+          <div class="chapter is-on" data-k="0">
+            <h1>Выездной <span class="nb">VR-праздник</span> там, где удобно вам</h1>
+            <p class="lead" id="aboutLead"></p>
+            <div class="row">
+              <a class="btn btn--acc" href="#calc">Рассчитать праздник</a>
+              <a class="btn btn--ghost" href="#trailer">Смотреть трейлер</a>
+            </div>
+          </div>
+          <div class="chapter" data-k="1">
+            <h2>ASTRO Games</h2>
+            <p class="lead" id="ch1Lead"></p>
+            <a class="more" href="#astro-games">Шесть миров для арены</a>
+          </div>
+          <div class="chapter" data-k="2">
+            <h2>Майнкрафт VR</h2>
+            <p class="lead" id="ch2Lead"></p>
+            <a class="more" href="#minecraft">Квесты и режимы</a>
+          </div>
+          <div class="chapter" data-k="3">
+            <h2>VR-игры</h2>
+            <p class="lead" id="ch3Lead"></p>
+            <a class="more" href="#vr-games">Список игр</a>
+          </div>
+        </div>
+        <div class="beam__nums" id="beamNums"></div>
+      </div>
+      <div class="beam__stage" id="beamStage">
+        <svg class="blobs" viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g transform="translate(-52 30) scale(0.86)"><path class="blob blob--a" d="M92 310c-30-96 34-214 132-232 76-14 118 46 108 118-8 60 40 78 30 150-12 86-110 122-188 88-44-20-70-74-82-124Z"/></g>
+          <g transform="translate(176 150) scale(0.76)"><path class="blob blob--b" d="M380 420c70-40 168-10 190 70 20 74-36 150-112 162-88 14-170-48-164-124 4-48 44-84 86-108Z"/></g>
+          <g transform="translate(150 10) scale(0.74)"><path class="blob blob--c" d="M356 96c54-36 150-22 172 44 18 54-22 104-78 116-64 14-128-18-134-74-4-36 14-68 40-86Z"/></g>
+          <path class="blob-line" d="M60 560C150 380 330 300 560 330" />
+        </svg>
+        <div class="light" aria-hidden="true"><i class="light__cone"></i><i class="light__pool"></i></div>
+        <img class="beam__poster" id="beamPoster" src="../shared/img/m-cat-front.webp" alt="Кошка, героиня игры «Галактические каникулы»" width="780" height="1300">
+        <canvas class="beam__canvas" id="stage" aria-hidden="true"></canvas>
+        <p class="beam__who" id="beamWho" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Факты: яркие плитки с крупными цифрами -->
+  <section class="wrap facts" aria-label="Коротко о выезде">
+    <div class="facts__grid" id="factTiles"></div>
+    <div class="facts__row">
+      <article class="tile tile--l1 incl" id="included" data-lift>
+        <h2 class="caps">Что входит в каждый выезд</h2>
+        <ul class="ticks" id="inclList"></ul>
+      </article>
+      <article class="tile tile--l2 clients" data-lift>
+        <h2 class="caps">С нами уже играли</h2>
+        <ul class="chips" id="clientList"></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ASTRO Games -->
+  <section class="wrap sec" id="astro-games">
+    <header class="sec__head">
+      <p class="caps caps--acc">Собственные игры</p>
+      <h2>ASTRO Games</h2>
+      <p class="lead" id="agLead"></p>
+    </header>
+    <dl class="spec" id="agFacts"></dl>
+    <div class="worlds">
+      <div class="worlds__list" id="worldTabs" role="tablist" aria-label="Шесть миров"></div>
+      <article class="tile tile--l2 world" id="worldPanel" role="tabpanel" data-lift></article>
+    </div>
+    <div class="formats" id="formats"></div>
+  </section>
+
+  <!-- Галактические каникулы: стопка восьми игр раскладывается веером -->
+  <section class="fan" id="kanikuly" aria-label="Галактические каникулы: восемь игр">
+    <div class="fan__pin">
+      <header class="fan__head">
+        <p class="caps caps--acc">Мир 06 · семейные мини-игры</p>
+        <h2>Галактические каникулы</h2>
+        <p class="lead" id="kanLead"></p>
+        <ul class="teams" id="kanFacts"></ul>
+      </header>
+      <div class="fan__deck" id="deck" aria-hidden="true"></div>
+      <article class="tile tile--l2 fan__info" id="fanInfo" aria-live="polite"></article>
+      <div class="fan__dots" id="fanDots" role="group" aria-label="Игры по порядку"></div>
+    </div>
+  </section>
+
+  <section class="wrap trailer" id="trailer" aria-label="Трейлер">
+    <div class="tile tile--l1 trailer__box" data-lift>
+      <div class="trailer__text">
+        <p class="caps caps--acc">Трейлер · 60 секунд</p>
+        <h2>Как это выглядит в шлеме</h2>
+        <p>Семья надевает шлемы, выбирает героев и проходит все восемь игр. Ролик со звуком</p>
+      </div>
+      <video id="trailerVideo" controls playsinline preload="none" width="1920" height="1080"></video>
+    </div>
+  </section>
+
+  <!-- Майнкрафт VR -->
+  <section class="wrap sec" id="minecraft">
+    <header class="sec__head">
+      <p class="caps caps--acc2">Сюжетные квесты</p>
+      <h2>Майнкрафт VR</h2>
+      <p class="lead" id="mcLead"></p>
+    </header>
+    <div class="mc">
+      <figure class="tile tile--l1 mc__hero" data-lift><img id="mcHero" alt="Игроки в мире Майнкрафт VR" width="1600" height="900" decoding="async"></figure>
+      <dl class="mc__facts" id="mcFacts"></dl>
+    </div>
+    <h3 class="sub">Семь сюжетных квестов</h3>
+    <div class="quests" id="quests"></div>
+    <h3 class="sub">Три соревновательных режима</h3>
+    <div class="modes" id="modes"></div>
+  </section>
+
+  <!-- VR-игры -->
+  <section class="wrap sec" id="vr-games">
+    <header class="sec__head">
+      <p class="caps">Известные хиты</p>
+      <h2>VR-игры</h2>
+      <p class="lead" id="vrLead"></p>
+      <p class="draft" id="vrDraft"></p>
+    </header>
+    <ul class="vr" id="vrList"></ul>
+  </section>
+
+  <!-- Товары -->
+  <section class="wrap sec" id="products">
+    <header class="sec__head">
+      <p class="caps caps--acc">Кроме выезда</p>
+      <h2>Товары</h2>
+      <p class="lead" id="prLead"></p>
+    </header>
+    <div id="prGroups"></div>
+  </section>
+
+  <!-- Калькулятор -->
+  <section class="wrap sec" id="calc">
+    <header class="sec__head">
+      <p class="caps caps--acc">Четыре ответа</p>
+      <h2>Калькулятор тарифов</h2>
+      <p class="lead">Подберём тариф по формату, числу гостей и времени. Цена «от» указана за два часа, точную сумму посчитает менеджер</p>
+    </header>
+    <div class="calc tile tile--l1" data-lift>
+      <form class="calc__form" id="calcForm" onsubmit="return false">
+        <fieldset>
+          <legend>Что празднуем</legend>
+          <div class="seg" id="calcType">
+            <button type="button" data-v="birthday" aria-pressed="true">День рождения</button>
+            <button type="button" data-v="corporate" aria-pressed="false">Корпоратив</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><label for="calcGuests">Сколько гостей</label></legend>
+          <div class="range">
+            <input id="calcGuests" type="range" min="4" max="300" step="1" value="12">
+            <output id="calcGuestsOut" for="calcGuests">12</output>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Сколько часов</legend>
+          <div class="step">
+            <button type="button" id="hoursMinus" aria-label="Меньше часов"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <output id="calcHoursOut" aria-live="polite">2 часа</output>
+            <button type="button" id="hoursPlus" aria-label="Больше часов"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Во что играем</legend>
+          <div class="seg seg--wrap" id="calcProgram"></div>
+        </fieldset>
+      </form>
+      <div class="calc__result" id="calcResult" aria-live="polite">
+        <p class="caps">Подходящий тариф</p>
+        <h3 id="resName"></h3>
+        <p class="calc__price" id="resPrice"></p>
+        <p class="calc__sum" id="resSum"></p>
+        <ul class="ticks ticks--on" id="resIncl"></ul>
+        <ul class="calc__notes" id="resNotes"></ul>
+        <a class="btn btn--dark" id="resSend" target="_blank" rel="noopener">Отправить расчёт в Telegram</a>
+        <a class="calc__phone" href="tel:+79260270026">или позвонить: +7 926 027 00 26</a>
+      </div>
+    </div>
+    <div class="tariffs" id="tariffs" aria-label="Все тарифы"></div>
+  </section>
+
+  <!-- Статьи и вопросы -->
+  <section class="wrap sec" id="articles">
+    <header class="sec__head">
+      <p class="caps">Блог</p>
+      <h2>Статьи</h2>
+    </header>
+    <div class="arts" id="arts"></div>
+    <div class="extra">
+      <div class="faq" id="faq">
+        <h3 class="sub">Частые вопросы</h3>
+        <div id="faqList"></div>
+      </div>
+      <article class="tile tile--acc2 partner" id="partner" data-lift></article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="contacts">
+  <div class="wrap foot__in">
+    <div class="foot__main">
+      <h2 id="footSlogan"></h2>
+      <a class="foot__phone" href="tel:+79260270026">+7 926 027 00 26</a>
+      <div class="row">
+        <a class="btn btn--acc" href="#calc">Рассчитать праздник</a>
+        <a class="btn btn--ghost" id="footTg" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn btn--ghost" id="footMax" target="_blank" rel="noopener">MAX</a>
+      </div>
+    </div>
+    <div class="foot__cast" id="footCast" aria-hidden="true"></div>
+    <div class="foot__legal">
+      <ul id="footLegal"></ul>
+      <p id="footCopy"></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

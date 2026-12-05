@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ru" data-hero="cat">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASTRO VR — выездной VR на праздники и мероприятия в Москве</title>
+<meta name="description" content="Привозим автономные VR-шлемы и собственные игры ASTRO Games и Майнкрафт VR на день рождения или корпоратив в Москве. Выберите героя и рассчитайте праздник.">
+<meta name="theme-color" content="#c9efff">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+<script>try{var h=localStorage.getItem('astro-hero');if(/^(cat|alien|octopus|bunny)$/.test(h))document.documentElement.dataset.hero=h}catch(e){}</script>
+<script type="importmap">{"imports":{"three":"../shared/vendor/three.module.min.js","three/addons/":"../shared/vendor/jsm/"}}</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#top" aria-label="ASTRO VR, в начало">ASTRO<span>VR</span></a>
+  <nav class="nav__links" id="nav-links" aria-label="Разделы">
+    <a href="#astro-games">ASTRO Games</a>
+    <a href="#minecraft">Майнкрафт VR</a>
+    <a href="#vr-games">VR-игры</a>
+    <a href="#products">Товары</a>
+    <a href="#calc">Калькулятор</a>
+    <a href="#articles">Статьи</a>
+    <a class="nav__links-phone" href="tel:+79260270026">+7 926 027 00 26</a>
+  </nav>
+  <div class="nav__side">
+    <div class="swap" role="group" aria-label="Герой, который идёт с вами">
+      <button class="swap__b" type="button" data-pick="cat" aria-pressed="true" aria-label="Кошка"></button>
+      <button class="swap__b" type="button" data-pick="alien" aria-pressed="false" aria-label="Инопланетянин"></button>
+      <button class="swap__b" type="button" data-pick="octopus" aria-pressed="false" aria-label="Осьминог"></button>
+      <button class="swap__b" type="button" data-pick="bunny" aria-pressed="false" aria-label="Зайка"></button>
+    </div>
+    <a class="nav__phone" href="tel:+79260270026"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.6 3.2 4.9 3.6c-.9.2-1.5 1-1.4 1.9.6 5.6 5.4 10.400 11 11 .9.1 1.7-.5 1.900-1.400l.4-1.700c.1-.6-.2-1.200-.8-1.500l-2.300-1c-.5-.2-1.100-.1-1.500.3l-.9 1c-1.700-.9-3.100-2.300-4-4l1-.9c.4-.4.5-1 .3-1.500l-1-2.300c-.3-.6-.9-.9-1.500-.8Z"/></svg><span>+7 926 027 00 26</span></a>
+    <a class="btn btn--main nav__cta" href="#calc">Рассчитать праздник</a>
+    <button class="nav__menu" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Разделы сайта"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.500 6h13M3.500 10h13M3.500 14h13"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="pick" id="top" aria-labelledby="h-top">
+    <div class="pick__sky" aria-hidden="true"><i></i><i></i><b></b></div>
+    <div class="pick__head">
+      <h1 id="h-top">Выбери героя для VR‑праздника</h1>
+      <p class="pick__sub">ASTRO VR привозит шлемы и собственные игры на день рождения или корпоратив в Москве. Герой проведёт вас по странице до расчёта цены</p>
+    </div>
+    <div class="pick__stage" id="stage">
+      <canvas class="pick__canvas" id="pick-canvas" aria-hidden="true"></canvas>
+      <div class="pick__flat" id="pick-flat" aria-hidden="true">
+        <img src="../shared/img/m-cat-front.webp" alt="" width="461" height="1300" data-hero="cat">
+        <img src="../shared/img/m-alien-front.webp" alt="" width="518" height="1300" data-hero="alien">
+        <img src="../shared/img/m-octopus-front.webp" alt="" width="489" height="1300" data-hero="octopus">
+        <img src="../shared/img/m-bunny-front.webp" alt="" width="481" height="1300" data-hero="bunny">
+      </div>
+      <div class="pick__names" id="pick-names" role="group" aria-label="Выбор героя">
+        <button class="pick__name" type="button" data-pick="cat" aria-pressed="true">Кошка</button>
+        <button class="pick__name" type="button" data-pick="alien" aria-pressed="false">Инопланетянин</button>
+        <button class="pick__name" type="button" data-pick="octopus" aria-pressed="false">Осьминог</button>
+        <button class="pick__name" type="button" data-pick="bunny" aria-pressed="false">Зайка</button>
+      </div>
+    </div>
+    <div class="pick__go">
+      <a class="btn btn--main" href="#calc">Рассчитать праздник</a>
+      <a class="btn btn--line" href="#start">Пойти за героем<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg></a>
+    </div>
+  </section>
+
+  <div class="route" id="route">
+    <div class="route__content" id="content">
+
+      <section class="st about" id="start" data-station="Старт" aria-labelledby="h-start">
+        <h2 id="h-start">Играем там, где удобно вам</h2>
+        <p class="lead" data-fill="about"></p>
+        <dl class="facts" data-fill="facts"></dl>
+        <div class="about__cols">
+          <div>
+            <h3>Что входит в выезд</h3>
+            <ul class="ticks" data-fill="included"></ul>
+          </div>
+          <div>
+            <h3>С нами уже играли</h3>
+            <ul class="clients" data-fill="clients"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="st worlds" id="astro-games" data-station="ASTRO Games" aria-labelledby="h-ag">
+        <h2 id="h-ag">ASTRO Games</h2>
+        <p class="lead" data-fill="ag-lead"></p>
+        <figure class="worlds__lobby">
+          <img src="../shared/img/lobby.webp" alt="Лобби ASTRO Games: купол на планете, где игроки собираются перед игрой" width="1920" height="1080" loading="lazy">
+          <figcaption>Лобби, в котором игроки собираются перед раундом. Иллюстрация из игры</figcaption>
+        </figure>
+        <dl class="facts facts--line" data-fill="ag-facts"></dl>
+        <div class="formats" data-fill="formats"></div>
+        <h3 class="worlds__title">Шесть миров на выбор</h3>
+        <div class="tabs" id="worlds">
+          <div class="tabs__list" role="tablist" aria-label="Миры ASTRO Games" data-fill="world-tabs"></div>
+          <div class="tabs__panel" id="world-panel" role="tabpanel" tabindex="0"></div>
+        </div>
+      </section>
+
+      <section class="st kan" id="kanikuly" data-station="Каникулы" aria-labelledby="h-kan">
+        <div class="kan__pin">
+          <div class="kan__head">
+            <h2 id="h-kan">Галактические каникулы</h2>
+            <p class="lead" data-fill="kan-lead"></p>
+            <div class="score" aria-hidden="true">
+              <span class="score__t score__t--a">Звёзды</span>
+              <span class="score__bar"><i id="score-fill"></i></span>
+              <span class="score__t score__t--b">Кометы</span>
+            </div>
+          </div>
+          <div class="kan__body">
+            <div class="kan__screen" id="kan-screen"></div>
+            <div class="kan__info" id="kan-info" aria-live="polite"></div>
+          </div>
+          <ol class="kan__dots" id="kan-dots" aria-label="Восемь игр"></ol>
+        </div>
+      </section>
+
+      <section class="trailer" aria-labelledby="h-trailer">
+        <div class="trailer__text">
+          <h3 id="h-trailer">Трейлер за одну минуту</h3>
+          <p>Семья надевает шлемы, становится героями и проходит все восемь игр. Со звуком</p>
+        </div>
+        <div class="trailer__frame">
+          <video id="trailer" controls playsinline preload="none" poster="../shared/img/trailer-poster.webp" width="1280" height="720">
+            <source src="../shared/video/trailer.mp4" type="video/mp4">
+          </video>
+        </div>
+      </section>
+
+      <section class="st mc" id="minecraft" data-station="Майнкрафт VR" aria-labelledby="h-mc">
+        <h2 id="h-mc">Майнкрафт VR</h2>
+        <p class="lead" data-fill="mc-lead"></p>
+        <figure class="mc__hero">
+          <img src="../shared/img/mcq-hero.webp" alt="Команда на краю скалы перед порталами в семь воксельных миров" width="1800" height="1013" loading="lazy">
+        </figure>
+        <dl class="facts facts--line" data-fill="mc-facts"></dl>
+        <div class="rowhead">
+          <h3>Семь сюжетных квестов</h3>
+          <div class="rowhead__ctl">
+            <button class="round" type="button" data-rail="-1" aria-label="Назад по квестам"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button>
+            <button class="round" type="button" data-rail="1" aria-label="Вперёд по квестам"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+          </div>
+        </div>
+        <ul class="quests" id="quests" tabindex="0" aria-label="Квесты Майнкрафт VR" data-fill="quests"></ul>
+        <h3 class="mc__modes-title">Три соревновательных режима</h3>
+        <ul class="modes" data-fill="modes"></ul>
+      </section>
+
+      <section class="st vr" id="vr-games" data-station="VR-игры" aria-labelledby="h-vr">
+        <h2 id="h-vr">VR‑игры</h2>
+        <p class="lead" data-fill="vr-lead"></p>
+        <p class="draft" data-fill="vr-draft"></p>
+        <ul class="vr__list" data-fill="vr-list"></ul>
+      </section>
+
+      <section class="st shop" id="products" data-station="Товары" aria-labelledby="h-shop">
+        <h2 id="h-shop">Товары</h2>
+        <p class="lead" data-fill="shop-lead"></p>
+        <div class="shop__groups" data-fill="shop"></div>
+      </section>
+
+      <section class="st calc" id="calc" data-station="Касса" data-face="viewer" aria-labelledby="h-calc">
+        <h2 id="h-calc">Калькулятор праздника</h2>
+        <p class="lead">Четыре ответа, и касса подберёт тариф. Цена «от» указана за два часа, точную сумму посчитает менеджер</p>
+        <form class="calc__box" id="calc-form" novalidate>
+          <div class="calc__ask">
+            <fieldset class="seg">
+              <legend>Формат</legend>
+              <label><input type="radio" name="type" value="birthday" checked><span>День рождения</span></label>
+              <label><input type="radio" name="type" value="corporate"><span>Корпоратив</span></label>
+            </fieldset>
+            <div class="field">
+              <label for="guests">Гостей</label>
+              <div class="field__row">
+                <input class="range" type="range" id="guests-range" min="4" max="60" step="1" value="12" aria-label="Гостей, ползунок">
+                <input class="num" type="number" id="guests" name="guests" min="4" max="300" step="1" value="12" inputmode="numeric">
+              </div>
+              <p class="field__hint" id="guests-hint"></p>
+            </div>
+            <div class="field">
+              <span class="field__label" id="hours-label">Сколько часов</span>
+              <div class="stepper" role="group" aria-labelledby="hours-label">
+                <button class="round" type="button" data-hours="-1" aria-label="Меньше часов"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button>
+                <output id="hours-out" for="hours">2 часа</output>
+                <button class="round" type="button" data-hours="1" aria-label="Больше часов"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg></button>
+                <input type="hidden" id="hours" name="hours" value="2">
+              </div>
+            </div>
+            <fieldset class="seg seg--3">
+              <legend>Программа</legend>
+              <label><input type="radio" name="program" value="astro" checked><span>ASTRO Games</span></label>
+              <label><input type="radio" name="program" value="minecraft"><span>Майнкрафт VR</span></label>
+              <label><input type="radio" name="program" value="mix"><span>VR‑игры, микс</span></label>
+            </fieldset>
+          </div>
+          <div class="calc__out" id="calc-out" aria-live="polite">
+            <p class="calc__label">Подходит тариф</p>
+            <p class="calc__tariff" id="out-name"></p>
+            <p class="calc__price" id="out-price"></p>
+            <p class="calc__sum" id="out-sum"></p>
+            <ul class="ticks ticks--on" id="out-list"></ul>
+            <ul class="calc__notes" id="out-notes"></ul>
+            <div class="calc__act">
+              <a class="btn btn--ink" id="out-send" href="https://t.me/ASTRO_vr_arena" target="_blank" rel="noopener">Отправить расчёт в Telegram</a>
+              <a class="calc__tel" href="tel:+79260270026">или позвонить: +7 926 027 00 26</a>
+            </div>
+          </div>
+        </form>
+        <div class="tariffs">
+          <h3 id="tariffs-title">Все тарифы формата</h3>
+          <ul class="tariffs__list" id="tariffs"></ul>
+        </div>
+      </section>
+
+      <section class="st news" id="articles" data-station="Статьи" aria-labelledby="h-news">
+        <h2 id="h-news">Статьи</h2>
+        <ul class="news__list" data-fill="articles"></ul>
+        <div class="news__more">
+          <div class="partner" data-fill="partner"></div>
+          <div class="faq" data-fill="faq"></div>
+        </div>
+      </section>
+
+      <section class="st fin" id="finish" data-station="Финиш" data-face="viewer" aria-labelledby="h-fin">
+        <img class="fin__art" id="fin-art" src="../shared/img/m-cat-jump.webp" alt="" width="902" height="1200" loading="lazy">
+        <div class="fin__text">
+          <h2 id="h-fin">Привезём праздник туда, где удобно вам</h2>
+          <p class="lead">Дом, офис, школа, ресторан, летом улица. Хватит четырёх квадратных метров</p>
+          <div class="fin__act">
+            <a class="btn btn--main" href="#calc">Рассчитать праздник</a>
+            <a class="fin__tel" href="tel:+79260270026">+7 926 027 00 26</a>
+          </div>
+          <ul class="fin__links">
+            <li><a href="https://t.me/ASTRO_vr_arena" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="https://max.ru/u/f9LHodD0cOKHYcZZa-u88rAMPcF1Lj5-890F_iZ5lxtlwSUxxBA9vJp7DjM" target="_blank" rel="noopener">MAX</a></li>
+            <li><a href="https://astro-vr.ru/sotrudnichestvo" target="_blank" rel="noopener">Партнёрам</a></li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+    <div class="rail" id="rail" aria-hidden="true">
+      <svg class="rail__path" id="rail-svg" preserveAspectRatio="none"><path id="rail-d" d=""/></svg>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <ul class="foot__legal" data-fill="legal"></ul>
+  <p class="foot__copy" data-fill="copy"></p>
+</footer>
+
+<canvas class="buddy" id="buddy" aria-hidden="true"></canvas>
+
+<div class="strip" id="strip">
+  <div class="strip__track" id="strip-track" aria-hidden="true"><i class="strip__line"></i></div>
+  <a class="btn btn--main strip__cta" href="#calc">Рассчитать</a>
+</div>
+
+</body>
+</html>

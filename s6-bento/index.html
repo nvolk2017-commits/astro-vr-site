@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ru" data-palette="oat">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASTRO VR — выездной VR-праздник в Москве</title>
+<meta name="description" content="Привозим шлемы, свои игры и оператора туда, где удобно вам. ASTRO Games, Майнкрафт VR, товары для мероприятий и калькулятор тарифов.">
+<meta name="theme-color" content="#f3ece4">
+<script>try{var p=new URLSearchParams(location.search).get('p')||localStorage.getItem('astro-palette');if(p)document.documentElement.dataset.palette=p}catch(e){}</script>
+<link rel="preload" href="../shared/fonts/Unbounded-var-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../shared/fonts/GolosText-var-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/palettes.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"../shared/vendor/three.module.min.js","three/addons/":"../shared/vendor/jsm/"}}</script>
+<link rel="modulepreload" href="../shared/vendor/three.module.min.js">
+<link rel="modulepreload" href="../shared/hero3d.js">
+<link rel="modulepreload" href="../shared/vendor/jsm/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="../shared/vendor/jsm/loaders/DRACOLoader.js">
+<link rel="modulepreload" href="../shared/vendor/jsm/environments/RoomEnvironment.js">
+<link rel="preload" as="fetch" href="../shared/models/cat.glb" crossorigin fetchpriority="high">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<svg width="0" height="0" hidden>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 8v9H8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l11-6.5a1 1 0 0 0 0-1.8l-11-6.5A1 1 0 0 0 8 5.5Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.500-2 4 1.5v3a2 2 0 0 1-2.200 2A16 16 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200Z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="nav" id="nav">
+  <div class="nav__bar">
+    <a class="logo" href="#top" aria-label="ASTRO VR, в начало">ASTRO<span>VR</span></a>
+    <nav class="nav__links" id="menu" aria-label="Разделы">
+      <a href="#astro-games">ASTRO Games</a>
+      <a href="#minecraft">Майнкрафт VR</a>
+      <a href="#vr-games">VR-игры</a>
+      <a href="#products">Товары</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#articles">Статьи</a>
+    </nav>
+    <a class="nav__phone" href="tel:+79260270026"><svg width="16" height="16" aria-hidden="true"><use href="#i-phone"/></svg><span>+7 926 027 00 26</span></a>
+    <a class="btn nav__cta" href="#calc">Рассчитать праздник</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Сцена 1: бенто первого экрана. Ячейка с героем разрастается на весь экран и возвращается в сетку -->
+  <section class="intro" id="top" aria-label="Выездной VR-праздник">
+    <div class="intro__stage">
+      <div class="intro__grid bento" id="intro-grid">
+        <div class="cell cell--surface intro__title">
+          <p class="eyebrow">ASTRO VR · Москва</p>
+          <h1 class="h-xl">VR-праздник приезжает к вам</h1>
+          <p class="lead">Привозим автономные шлемы и свои игры на день рождения или корпоратив. За 15 минут собираем игровую зону, игры ведёт оператор</p>
+          <div class="actions">
+            <a class="btn" href="#calc">Рассчитать праздник</a>
+            <button class="btn btn--ghost" type="button" data-trailer><svg width="16" height="16" aria-hidden="true"><use href="#i-play"/></svg>Смотреть трейлер</button>
+          </div>
+        </div>
+
+        <div class="cell cell--accent intro__slot" id="hero-slot">
+          <img class="intro__fallback" src="../shared/img/m-cat-front.webp" alt="Кошка, героиня «Галактических каникул»" width="472" height="1300">
+        </div>
+
+        <div class="cell cell--accent2 fact" data-m="keep">
+          <p class="num" data-fact="0"></p>
+          <p class="fact__text" data-fact-text="0"></p>
+        </div>
+        <div class="cell cell--strong fact" data-m="keep">
+          <p class="num" data-fact="1"></p>
+          <p class="fact__text" data-fact-text="1"></p>
+        </div>
+        <div class="cell cell--surface2 fact intro__f3" data-m="keep">
+          <p class="num" data-fact="2"></p>
+          <p class="fact__text" data-fact-text="2"></p>
+        </div>
+
+        <button class="cell cell--img intro__trailer" type="button" data-trailer data-m="move">
+          <img src="../shared/img/trailer-poster.webp" alt="" width="1600" height="900">
+          <span class="chip chip--play"><svg width="16" height="16" aria-hidden="true"><use href="#i-play"/></svg>Трейлер, 60 секунд</span>
+        </button>
+        <div class="cell cell--surface fact intro__f4" data-m="move">
+          <p class="num" data-fact="3"></p>
+          <p class="fact__text" data-fact-text="3"></p>
+        </div>
+        <a class="cell cell--accent arrowcell intro__go" href="#astro-games" data-m="move" aria-label="К играм ASTRO Games">
+          <span class="arrowcell__text">Игры</span>
+          <svg aria-hidden="true"><use href="#i-down"/></svg>
+        </a>
+      </div>
+
+      <div class="expander" id="expander">
+        <canvas id="stage-a" aria-hidden="true"></canvas>
+        <p class="expander__tag"><b>Кошка</b><span>героиня «Галактических каникул»</span></p>
+        <div class="expander__copy">
+          <h2 class="h-l">Четыре героя «Галактических каникул»</h2>
+        </div>
+        <ul class="expander__names" id="lineup-names" aria-label="Герои"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-label="Что входит в выезд">
+    <div class="bento" id="intro-tail" data-stagger>
+      <div class="cell cell--surface included">
+        <h2 class="h-m">Что входит в выезд</h2>
+        <ul class="ticks" id="included"></ul>
+      </div>
+      <div class="cell cell--strong clients">
+        <h2 class="h-m">С нами уже играли</h2>
+        <ul class="clients__list" id="clients"></ul>
+      </div>
+      <div class="cell cell--accent2 peek peek--bunny">
+        <h2 class="h-m">Играем там, где удобно вам</h2>
+        <p>Дома, в офисе, школе, ресторане, летом на улице</p>
+        <img class="peek__img" src="../shared/img/m-bunny-jump.webp" alt="" width="775" height="1200" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- ASTRO Games: шесть миров -->
+  <section class="block" id="astro-games" aria-labelledby="ag-title">
+    <div class="bento worlds" data-stagger>
+      <div class="cell cell--strong worlds__head">
+        <p class="eyebrow">Свои игры для арены</p>
+        <h2 class="h-xl" id="ag-title">ASTRO Games</h2>
+        <p class="lead" id="ag-lead"></p>
+      </div>
+      <dl class="cell cell--surface facts4" id="ag-facts"></dl>
+      <div class="cell cell--accent2 formats" id="ag-formats"></div>
+    </div>
+    <div class="bento worlds worlds--list" id="worlds" data-stagger></div>
+  </section>
+
+  <!-- Сцена 2: «Галактические каникулы». Герой шагает из ячейки в ячейку вместе с прокруткой -->
+  <section class="kan" id="kanikuly" aria-labelledby="kan-title">
+    <div class="kan__stage">
+      <div class="kan__grid bento">
+        <div class="cell cell--img kan__view">
+          <div class="kan__imgs" id="kan-imgs"></div>
+          <video id="kan-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="chip" id="kan-place"></span>
+        </div>
+        <div class="cell cell--strong kan__head">
+          <p class="eyebrow">Семейный пак · 8 игр</p>
+          <h2 class="h-l" id="kan-title">Галактические каникулы</h2>
+          <p class="kan__lead" id="kan-lead"></p>
+          <p class="kan__teams"><span>Звёзды</span><i aria-hidden="true">против</i><span>Кометы</span></p>
+        </div>
+        <div class="cell cell--surface kan__info" aria-live="polite">
+          <p class="kan__no"><b id="kan-no">01</b> из 08</p>
+          <h3 class="h-m" id="kan-name"></h3>
+          <p id="kan-rule"></p>
+        </div>
+        <div class="cell cell--accent2 kan__mini"><p class="eyebrow">Навык</p><p class="kan__val" id="kan-skill"></p></div>
+        <div class="cell cell--surface2 kan__mini"><p class="eyebrow">Сюрприз</p><p class="kan__val" id="kan-twist"></p></div>
+        <div class="kan__lane" id="kan-lane">
+          <ol class="kan__track" id="kan-track"></ol>
+          <canvas id="stage-b" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Майнкрафт VR -->
+  <section class="block" id="minecraft" aria-labelledby="mc-title">
+    <div class="bento mc" data-stagger>
+      <div class="cell cell--img mc__head">
+        <img src="../shared/img/mcq-hero.webp" alt="Команда игроков у входа в храм джунглей" width="1800" height="1013" loading="lazy">
+        <div class="panel">
+          <p class="eyebrow">7 квестов и 3 режима</p>
+          <h2 class="h-xl" id="mc-title">Майнкрафт VR</h2>
+          <p class="lead" id="mc-lead"></p>
+        </div>
+      </div>
+      <div class="cell cell--accent fact mc__f1"><p class="num">1–10</p><p class="fact__text">игроков в квесте</p></div>
+      <div class="cell cell--surface fact mc__f2"><p class="num num--s">10+ / 12+</p><p class="fact__text">возраст, зависит от квеста</p></div>
+      <div class="cell cell--surface2 fact mc__f3"><p class="num num--s">30–40 минут</p><p class="fact__text">длится один квест</p></div>
+      <div class="cell cell--strong mc__f4">
+        <p class="eyebrow">Как это устроено</p>
+        <p class="h-m">Ведущий управляет с планшета. Графика с шейдерами и реалистичными текстурами</p>
+      </div>
+    </div>
+    <div class="bento quests" id="quests" data-stagger></div>
+    <div class="bento modes" id="modes" data-stagger></div>
+  </section>
+
+  <!-- VR-игры: черновой список -->
+  <section class="block" id="vr-games" aria-labelledby="vr-title">
+    <div class="bento vr" data-stagger>
+      <div class="cell cell--surface vr__list">
+        <div class="vr__top">
+          <h2 class="h-xl" id="vr-title">VR-игры</h2>
+          <p class="lead" id="vr-lead"></p>
+        </div>
+        <ul class="rows" id="vr-list"></ul>
+      </div>
+      <div class="cell cell--strong vr__draft">
+        <p class="eyebrow">Черновик</p>
+        <p class="h-m" id="vr-draft"></p>
+      </div>
+      <div class="cell cell--accent peek peek--octo">
+        <h3 class="h-m">Игру подбирает оператор</h3>
+        <p>Под возраст и настроение гостей</p>
+        <img class="peek__img" src="../shared/img/m-octopus-pose.webp" alt="" width="445" height="1300" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- Товары -->
+  <section class="block" id="products" aria-labelledby="pr-title">
+    <div class="bento products" id="products-grid" data-stagger>
+      <div class="cell cell--strong products__head">
+        <h2 class="h-xl" id="pr-title">Товары</h2>
+        <p class="lead" id="pr-lead"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Калькулятор -->
+  <section class="block" id="calc" aria-labelledby="calc-title">
+    <div class="bento calc" data-stagger>
+      <form class="cell cell--surface calc__form" id="calc-form" onsubmit="return false">
+        <h2 class="h-xl" id="calc-title">Калькулятор тарифов</h2>
+        <p class="lead">Четыре ответа — и видно подходящий тариф и цену «от». Точную сумму считает менеджер</p>
+
+        <fieldset class="field">
+          <legend>Что празднуем</legend>
+          <div class="seg">
+            <label><input type="radio" name="type" value="birthday" checked><span>День рождения</span></label>
+            <label><input type="radio" name="type" value="corporate"><span>Корпоратив</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="guests">Сколько гостей</label>
+          <div class="range">
+            <input type="range" id="guests" name="guests" min="4" max="300" step="1" value="12">
+            <output id="guests-out" for="guests">12</output>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field__label" id="hours-label">Сколько часов</span>
+          <div class="stepper" role="group" aria-labelledby="hours-label">
+            <button type="button" data-step="-1" aria-label="Меньше часов">−</button>
+            <output id="hours-out" aria-live="polite">2 часа</output>
+            <button type="button" data-step="1" aria-label="Больше часов">+</button>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>Во что играем</legend>
+          <div class="seg" id="programs"></div>
+        </fieldset>
+      </form>
+
+      <div class="cell cell--accent calc__result" aria-live="polite">
+        <p class="eyebrow">Подходящий тариф</p>
+        <p class="h-l" id="res-name"></p>
+        <p class="calc__price" id="res-price"></p>
+        <p class="calc__sum" id="res-sum"></p>
+        <ul class="ticks" id="res-list"></ul>
+        <ul class="calc__notes" id="res-notes"></ul>
+        <a class="btn" id="res-send" href="#" target="_blank" rel="noopener">Отправить расчёт в Telegram</a>
+        <a class="calc__phone" href="tel:+79260270026">или позвонить: +7 926 027 00 26</a>
+      </div>
+
+      <div class="cell cell--surface2 calc__all">
+        <h3 class="h-m">Все тарифы, минимум 2 часа</h3>
+        <ul class="tariffs" id="tariffs"></ul>
+      </div>
+      <div class="cell cell--strong peek peek--alien">
+        <h3 class="h-m">Цена «от» — за два часа</h3>
+        <p>Дополнительное время и зоны посчитает менеджер по заявке</p>
+        <img class="peek__img" src="../shared/img/m-alien-pose.webp" alt="" width="474" height="1300" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- Статьи, вопросы, агентствам -->
+  <section class="block" id="articles" aria-labelledby="art-title">
+    <div class="bento articles" id="articles-grid" data-stagger>
+      <div class="cell cell--accent articles__head">
+        <h2 class="h-xl" id="art-title">Статьи</h2>
+        <a class="link" href="https://astro-vr.ru/blog-vr" target="_blank" rel="noopener">Весь блог<svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="bento faq" id="faq" data-stagger></div>
+  </section>
+</main>
+
+<footer class="block foot" id="contacts">
+  <div class="bento foot__grid" data-stagger>
+    <div class="cell cell--strong foot__main">
+      <h2 class="h-xl">Играем там, где удобно вам</h2>
+      <a class="foot__phone" href="tel:+79260270026">+7 926 027 00 26</a>
+      <div class="actions">
+        <a class="btn" href="#calc">Рассчитать праздник</a>
+        <a class="btn btn--ghost" href="https://t.me/ASTRO_vr_arena" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn btn--ghost" id="max-link" href="#" target="_blank" rel="noopener">MAX</a>
+      </div>
+    </div>
+    <div class="cell cell--accent foot__team" aria-hidden="true">
+      <img src="../shared/img/m-octopus-front.webp" alt="" width="468" height="1300" loading="lazy">
+      <img src="../shared/img/m-cat-front.webp" alt="" width="472" height="1300" loading="lazy">
+      <img src="../shared/img/m-alien-front.webp" alt="" width="518" height="1300" loading="lazy">
+      <img src="../shared/img/m-bunny-front.webp" alt="" width="472" height="1300" loading="lazy">
+    </div>
+    <div class="cell cell--surface foot__legal">
+      <ul id="legal"></ul>
+      <p id="copy"></p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="trailer" id="trailer" aria-label="Трейлер «Галактических каникул»">
+  <button class="trailer__close" type="button" aria-label="Закрыть трейлер"><svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <video controls playsinline preload="none" poster="../shared/img/trailer-poster.webp"></video>
+</dialog>
+</body>
+</html>

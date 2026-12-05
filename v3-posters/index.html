@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ru" data-mode="flow">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASTRO VR — выездной VR-праздник в Москве</title>
+<meta name="description" content="Выездной VR на дни рождения и корпоративы в Москве. Собственные игры ASTRO Games и Майнкрафт VR, оператор, монтаж за 15 минут. Калькулятор тарифов.">
+<meta name="theme-color" content="#b7f03c">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"../shared/vendor/three.module.min.js","three/addons/":"../shared/vendor/jsm/"}}</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#astro-games">К содержанию</a>
+
+<header class="nav" id="nav" data-tone="lime">
+  <a class="nav__logo" href="#top" aria-label="ASTRO VR, в начало">ASTRO VR</a>
+  <nav class="nav__links" aria-label="Разделы">
+    <a href="#astro-games">ASTRO Games</a>
+    <a href="#minecraft">Майнкрафт VR</a>
+    <a href="#vr-games">VR-игры</a>
+    <a href="#products">Товары</a>
+    <a href="#calc">Калькулятор</a>
+    <a href="#articles">Статьи</a>
+  </nav>
+  <a class="nav__phone" href="tel:+79260270026">+7 926 027 00 26</a>
+  <a class="btn btn--s nav__cta" href="#calc">Рассчитать праздник</a>
+  <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Разделы, меню">
+    <a href="#astro-games">ASTRO Games</a>
+    <a href="#minecraft">Майнкрафт VR</a>
+    <a href="#vr-games">VR-игры</a>
+    <a href="#products">Товары</a>
+    <a href="#calc">Калькулятор</a>
+    <a href="#articles">Статьи</a>
+  </nav>
+  <a class="menu__phone" href="tel:+79260270026">+7 926 027 00 26</a>
+</div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<main>
+
+<!-- 1. Афиша-обещание -->
+<section class="poster" id="top" data-tone="lime">
+  <div class="hold">
+    <div class="panel cover" data-hero="cat">
+      <h1 class="giant" data-fit="1">
+        <span class="line">Выездной</span>
+        <span class="line">VR-праздник</span>
+      </h1>
+      <div class="cap cap--a" data-slot="cap" data-img="g02.webp" data-alt="Игра «Ловцы комет»"></div>
+      <div class="cap cap--b" data-slot="cap" data-img="g07.webp" data-alt="Игра «Звёздный тир»"></div>
+      <img class="mascot2d" src="../shared/img/m-cat-jump.webp" alt="" loading="lazy" width="902" height="1200">
+      <div class="cover__foot">
+        <p class="lead">Привозим шлемы туда, где удобно вам, за 15 минут собираем игровую зону и ведём игры с оператором. Москва, дети от 6 лет и взрослые</p>
+        <div class="actions">
+          <a class="btn" href="#calc">Рассчитать праздник</a>
+          <a class="link" href="#trailer">Смотреть трейлер</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hold">
+    <div class="panel tail brings">
+      <h2 class="h-big">Что приезжает вместе с нами</h2>
+      <dl class="figures" data-slot="figures"></dl>
+      <div class="brings__cols">
+        <ul class="ticks" data-slot="included"></ul>
+        <p class="clients"><span class="clients__label">Нам доверяют праздники</span> <span data-slot="clients"></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ASTRO Games -->
+<section class="poster" id="astro-games" data-tone="violet">
+  <div class="hold">
+    <div class="panel cover" data-hero="octopus">
+      <h2 class="giant" data-fit="1" data-maxh="0.52">
+        <span class="line">Astro</span>
+        <span class="line">Games</span>
+      </h2>
+      <div class="cap cap--a" data-slot="cap" data-img="ag-w1.webp" data-alt="Мир «Богатырская застава»"></div>
+      <div class="cap cap--b" data-slot="cap" data-img="ag-w4.webp" data-alt="Мир «ASTRO: Контакт»"></div>
+      <img class="mascot2d" src="../shared/img/m-octopus-jump.webp" alt="" loading="lazy" width="874" height="1200">
+      <div class="cover__foot">
+        <p class="lead">Наши собственные игры для арены. Вся компания играет одновременно в одном зале, оператор ведёт раунды с планшета</p>
+        <dl class="facts" data-slot="ag-facts"></dl>
+      </div>
+    </div>
+  </div>
+  <div class="sheet">
+    <h3 class="h-big">Шесть миров на одну арену</h3>
+    <ol class="index" data-slot="worlds"></ol>
+  </div>
+  <div class="hold">
+    <div class="panel tail formats">
+      <h3 class="h-big">Два формата под любой зал</h3>
+      <div class="formats__grid" data-slot="formats"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Галактические каникулы -->
+<section class="poster" id="kanikuly" data-tone="yellow">
+  <div class="hold">
+    <div class="panel cover" data-hero="alien">
+      <h2 class="giant" data-fit="1">
+        <span class="line">Галактические</span>
+        <span class="line">каникулы</span>
+      </h2>
+      <div class="cap cap--a" data-slot="cap" data-img="ka-versus.webp" data-alt="Команды «Звёзды» и «Кометы»"></div>
+      <div class="cap cap--b" data-slot="cap" data-img="g05.webp" data-alt="Игра «Война туманностей»"></div>
+      <img class="mascot2d" src="../shared/img/m-alien-jump.webp" alt="" loading="lazy" width="840" height="1178">
+      <div class="cover__foot">
+        <p class="lead">Восемь мини-игр в космосе для всей семьи. Две команды, «Звёзды» против «Комет», дети и взрослые играют вместе</p>
+        <dl class="facts facts--num" data-slot="ka-facts"></dl>
+      </div>
+    </div>
+  </div>
+  <div class="sheet">
+    <h3 class="h-big">Восемь игр, у каждой своё действие</h3>
+    <ol class="games" data-slot="games"></ol>
+  </div>
+  <div class="hold">
+    <div class="panel tail trailer" id="trailer">
+      <p class="versus" aria-label="«Звёзды» против «Комет»">
+        <span class="versus__a">Звёзды</span>
+        <span class="versus__vs">против</span>
+        <span class="versus__b">Комет</span>
+      </p>
+      <figure class="trailer__video">
+        <video controls preload="none" playsinline data-poster="../shared/img/trailer-poster.webp" width="1280" height="720">
+          <source src="../shared/video/trailer.mp4" type="video/mp4">
+        </video>
+        <figcaption>Трейлер «Галактических каникул», 60 секунд</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Майнкрафт VR -->
+<section class="poster" id="minecraft" data-tone="teal">
+  <div class="hold">
+    <div class="panel cover" data-hero="bunny">
+      <h2 class="giant" data-fit="1">
+        <span class="line">Майнкрафт</span>
+        <span class="line">VR-квесты</span>
+      </h2>
+      <div class="cap cap--a" data-slot="cap" data-img="mcq-hero.webp" data-alt="Порталы в семь воксельных миров"></div>
+      <div class="cap cap--b" data-slot="cap" data-img="mcq-q2-key.webp" data-alt="Квест «Знамя над Северной стеной»"></div>
+      <img class="mascot2d" src="../shared/img/m-bunny-pose.webp" alt="" loading="lazy" width="431" height="1300">
+      <div class="cover__foot">
+        <p class="lead" data-slot="mc-lead"></p>
+        <dl class="facts" data-slot="mc-facts"></dl>
+      </div>
+    </div>
+  </div>
+  <div class="sheet">
+    <h3 class="h-big">Семь сюжетных квестов</h3>
+    <ol class="quests" data-slot="quests"></ol>
+  </div>
+  <div class="hold">
+    <div class="panel tail modes">
+      <h3 class="h-big">И три режима на победу</h3>
+      <ul class="modes__grid" data-slot="modes"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. VR-игры -->
+<section class="poster" id="vr-games" data-tone="pink">
+  <div class="hold">
+    <div class="panel cover tail vr" data-hero="cat">
+      <h2 class="giant" data-fit="1" data-maxh="0.3">
+        <span class="line">VR-игры</span>
+      </h2>
+      <img class="mascot2d" src="../shared/img/m-cat-pose.webp" alt="" loading="lazy" width="444" height="1300">
+      <div class="vr__body">
+        <p class="lead" data-slot="vr-lead"></p>
+        <p class="draft" data-slot="vr-draft"></p>
+        <ul class="vr__list" data-slot="vr-list"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Товары -->
+<section class="poster" id="products" data-tone="cream">
+  <div class="hold">
+    <div class="panel cover cover--plain">
+      <h2 class="giant" data-fit="1" data-maxh="0.34">
+        <span class="line">Товары</span>
+      </h2>
+      <img class="mascot2d mascot2d--on" src="../shared/img/m-octopus-pose.webp" alt="" loading="lazy" width="456" height="1300">
+      <div class="cover__foot">
+        <p class="lead" data-slot="pr-lead"></p>
+        <p class="draft" data-slot="pr-note"></p>
+      </div>
+    </div>
+  </div>
+  <div class="sheet" data-slot="groups"></div>
+  <div class="hold">
+    <div class="panel tail lastgroup" data-slot="group-last"></div>
+  </div>
+</section>
+
+<!-- 7. Афиша-касса -->
+<section class="poster" id="calc-poster" data-tone="violet">
+  <div class="hold">
+    <div class="panel cover cover--plain">
+      <h2 class="giant" data-fit="1" data-maxh="0.3">
+        <span class="line">Калькулятор</span>
+      </h2>
+      <img class="mascot2d mascot2d--on" src="../shared/img/m-alien-pose.webp" alt="" loading="lazy" width="474" height="1300">
+      <div class="cover__foot">
+        <p class="lead">Выберите формат, число гостей и время. Покажем подходящий тариф и цену от. Точную сумму посчитает менеджер</p>
+        <h3 class="h-small">В каждый тариф входит</h3>
+        <ul class="ticks" data-slot="included2"></ul>
+      </div>
+    </div>
+  </div>
+  <div class="hold" id="calc">
+    <div class="panel tail calc">
+      <h3 class="h-big">Сколько стоит ваш праздник</h3>
+      <div class="calc__grid">
+        <form class="calc__form" id="calc-form" novalidate>
+          <fieldset class="seg">
+            <legend>Формат</legend>
+            <label><input type="radio" name="type" value="birthday" checked><span>День рождения</span></label>
+            <label><input type="radio" name="type" value="corporate"><span>Корпоратив</span></label>
+          </fieldset>
+          <div class="field">
+            <label for="guests">Гостей</label>
+            <div class="field__row">
+              <input type="range" id="guests" name="guests" min="4" max="60" step="1" value="12" aria-describedby="guests-out">
+              <output id="guests-out" for="guests">12</output>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field__label" id="hours-label">Сколько часов</span>
+            <div class="stepper" role="group" aria-labelledby="hours-label">
+              <button type="button" data-step="-1" aria-label="Меньше часов">−</button>
+              <output id="hours-out" aria-live="polite">2 часа</output>
+              <button type="button" data-step="1" aria-label="Больше часов">+</button>
+            </div>
+          </div>
+          <fieldset class="seg">
+            <legend>Программа</legend>
+            <label><input type="radio" name="program" value="astro" checked><span>ASTRO Games</span></label>
+            <label><input type="radio" name="program" value="minecraft"><span>Майнкрафт VR</span></label>
+            <label><input type="radio" name="program" value="mix"><span>VR-игры, микс</span></label>
+          </fieldset>
+          <table class="tariffs">
+            <caption>Все тарифы, минимум 2 часа</caption>
+            <tbody data-slot="tariffs"></tbody>
+          </table>
+        </form>
+        <aside class="ticket" aria-live="polite" aria-label="Расчёт">
+          <p class="ticket__label">Подходит тариф</p>
+          <p class="ticket__name" data-out="name"></p>
+          <p class="ticket__price" data-out="price"></p>
+          <p class="ticket__sum" data-out="summary"></p>
+          <ul class="ticks ticks--tight" data-out="features"></ul>
+          <ul class="ticket__notes" data-out="notes"></ul>
+          <div class="ticket__actions">
+            <a class="btn btn--ticket" data-out="send" href="https://t.me/ASTRO_vr_arena" target="_blank" rel="noopener">Отправить расчёт в Telegram</a>
+            <a class="link" href="tel:+79260270026">Позвонить: +7 926 027 00 26</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Статьи -->
+<section class="poster" id="articles" data-tone="lime">
+  <div class="hold">
+    <div class="panel cover cover--plain cover--list">
+      <h2 class="giant" data-fit="0.56" data-maxh="0.24">
+        <span class="line">Статьи</span>
+      </h2>
+      <img class="mascot2d mascot2d--on mascot2d--sit" src="../shared/img/m-bunny-jump.webp" alt="" loading="lazy" width="840" height="1200">
+      <ol class="articles" data-slot="articles"></ol>
+    </div>
+  </div>
+  <div class="hold">
+    <div class="panel tail more">
+      <div class="more__partners">
+        <h3 class="h-big" data-slot="partners-title"></h3>
+        <p class="lead" data-slot="partners-text"></p>
+        <a class="btn" data-slot="partners-link" href="https://astro-vr.ru/sotrudnichestvo" target="_blank" rel="noopener">Условия для агентств</a>
+      </div>
+      <div class="more__faq">
+        <h3 class="h-small">Частые вопросы</h3>
+        <div data-slot="faq"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Контакты -->
+<footer class="poster" id="contacts" data-tone="night">
+  <div class="hold">
+    <div class="panel cover cover--plain foot">
+      <p class="foot__slogan">Играем там, где удобно вам</p>
+      <div class="foot__cols">
+        <div>
+          <a class="foot__phone" href="tel:+79260270026">+7 926 027 00 26</a>
+          <p class="foot__links">
+            <a href="https://t.me/ASTRO_vr_arena" target="_blank" rel="noopener">Telegram</a>
+            <a data-slot="max" href="#" target="_blank" rel="noopener">MAX</a>
+          </p>
+          <a class="btn" href="#calc">Рассчитать праздник</a>
+        </div>
+        <ul class="foot__legal" data-slot="legal"></ul>
+      </div>
+      <div class="foot__crew" aria-hidden="true">
+        <img src="../shared/img/m-octopus-front.webp" alt="" loading="lazy" width="489" height="1300">
+        <img src="../shared/img/m-cat-front.webp" alt="" loading="lazy" width="461" height="1300">
+        <img src="../shared/img/m-alien-front.webp" alt="" loading="lazy" width="518" height="1300">
+        <img src="../shared/img/m-bunny-front.webp" alt="" loading="lazy" width="481" height="1300">
+      </div>
+      <p class="giant giant--bleed" data-fit="1.04" data-maxh="0.4" aria-hidden="true"><span class="line">Astro VR</span></p>
+      <p class="foot__copy" data-slot="copy"></p>
+    </div>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>

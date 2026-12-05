@@ -1,0 +1,136 @@
+/* Пять цветовых сочетаний из присланного видео («5 color combos»), коды сняты с кадров.
+   Палитра выбирается атрибутом на <html>: data-palette="lime | lavender | violet | oat | amber".
+   Каждый стиль берёт только эти переменные, поэтому любая палитра работает в любом стиле.
+
+   --p-bg        фон страницы                 --p-ink        основной текст
+   --p-surface   приподнятая поверхность      --p-soft       второстепенный текст
+   --p-surface-2 ещё один шаг поверхности     --p-line       тонкая линия
+   --p-accent    главный цвет (кнопка, выбор) --p-on-accent  текст на нём
+   --p-accent-2  второй цвет                  --p-on-accent-2 текст на нём
+   --p-strong    самый контрастный к фону цвет (тёмный в светлых палитрах, светлый в тёмных)
+   --p-on-strong текст на нём
+   --p-shadow    цвет тени, --p-scheme light | dark */
+
+:root,
+:root[data-palette="lime"] {
+  /* Carbon #0A0C0A · Moss Shade #1C2420 · Acid Lime #C8FF4D · Aqua Glow #2DE2C4 */
+  --p-scheme: dark;
+  --p-bg: #0a0c0a;
+  --p-surface: #1c2420;
+  --p-surface-2: #27322c;
+  --p-ink: #f1f6ee;
+  --p-soft: #a3b0a6;
+  --p-line: rgba(241, 246, 238, 0.14);
+  --p-accent: #c8ff4d;
+  --p-on-accent: #0a0c0a;
+  --p-accent-2: #2de2c4;
+  --p-on-accent-2: #0a0c0a;
+  --p-strong: #f1f6ee;
+  --p-on-strong: #0a0c0a;
+  --p-shadow: #000000;
+  --p-name: "Лайм на угле";
+}
+:root[data-palette="lavender"] {
+  /* Lavender Mist #F2F0FA · Midnight Ink #1B1830 · Electric Violet #7B5CFF · Bubblegum #FF7EB3 */
+  --p-scheme: light;
+  --p-bg: #f2f0fa;
+  --p-surface: #ffffff;
+  --p-surface-2: #e5e1f5;
+  --p-ink: #1b1830;
+  --p-soft: #5d5978;
+  --p-line: rgba(27, 24, 48, 0.14);
+  --p-accent: #7b5cff;
+  --p-on-accent: #ffffff;
+  --p-accent-2: #ff7eb3;
+  --p-on-accent-2: #1b1830;
+  --p-strong: #1b1830;
+  --p-on-strong: #f2f0fa;
+  --p-shadow: #3a2f7a;
+  --p-name: "Лавандовый туман";
+}
+:root[data-palette="violet"] {
+  /* Night Violet #0B0614 · Amethyst Shade #1E1430 · Ultra Violet #9D4EFF · Orchid Pink #E07FC0 */
+  --p-scheme: dark;
+  --p-bg: #0b0614;
+  --p-surface: #1e1430;
+  --p-surface-2: #2b1d45;
+  --p-ink: #f4eefc;
+  --p-soft: #b3a5cc;
+  --p-line: rgba(244, 238, 252, 0.14);
+  --p-accent: #9d4eff;
+  --p-on-accent: #ffffff;
+  --p-accent-2: #e07fc0;
+  --p-on-accent-2: #0b0614;
+  --p-strong: #f4eefc;
+  --p-on-strong: #0b0614;
+  --p-shadow: #000000;
+  --p-name: "Ночной фиолет";
+}
+:root[data-palette="oat"] {
+  /* Oat Cream #F3ECE4 · Espresso #2B211C · Terracotta #C0502A · Mocha Mousse #A47864 */
+  --p-scheme: light;
+  --p-bg: #f3ece4;
+  --p-surface: #fbf7f2;
+  --p-surface-2: #e7dccf;
+  --p-ink: #2b211c;
+  --p-soft: #6b5a50;
+  --p-line: rgba(43, 33, 28, 0.16);
+  --p-accent: #c0502a;
+  --p-on-accent: #ffffff;
+  --p-accent-2: #a47864;
+  --p-on-accent-2: #ffffff;
+  --p-strong: #2b211c;
+  --p-on-strong: #f3ece4;
+  --p-shadow: #5a3a28;
+  --p-name: "Овсяный крем";
+}
+:root[data-palette="amber"] {
+  /* Charcoal #0C0906 · Smoke Shade #231A12 · Molten Amber #FFB23F · Ember Red #FF5A36 */
+  --p-scheme: dark;
+  --p-bg: #0c0906;
+  --p-surface: #231a12;
+  --p-surface-2: #33261a;
+  --p-ink: #fbf3e8;
+  --p-soft: #bfae9a;
+  --p-line: rgba(251, 243, 232, 0.14);
+  --p-accent: #ffb23f;
+  --p-on-accent: #0c0906;
+  --p-accent-2: #ff5a36;
+  --p-on-accent-2: #0c0906;
+  --p-strong: #fbf3e8;
+  --p-on-strong: #0c0906;
+  --p-shadow: #000000;
+  --p-name: "Янтарь и уголь";
+}
+
+/* Переключатель палитр. Вид по умолчанию нейтральный; стиль может перекрасить его под себя. */
+.pal-switch { display: inline-flex; align-items: center; gap: 8px; padding: 8px; border-radius: 999px; background: var(--p-surface); border: 1px solid var(--p-line); }
+.pal-switch__label { padding: 0 4px 0 8px; font-size: 13px; color: var(--p-soft); white-space: nowrap; }
+.pal-switch button { position: relative; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: conic-gradient(var(--a) 0 50%, var(--b) 50% 100%); box-shadow: inset 0 0 0 2px var(--c); transition: transform 0.2s var(--ease, ease); }
+.pal-switch button::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid transparent; }
+.pal-switch button[aria-pressed="true"]::after { border-color: var(--p-ink); }
+.pal-switch button:hover { transform: scale(1.08); }
+.pal-switch button:focus-visible { outline: 2px solid var(--p-ink); outline-offset: 5px; }
+.pal-switch--fixed { position: fixed; left: 16px; bottom: 16px; z-index: 90; box-shadow: 0 8px 24px color-mix(in srgb, var(--p-shadow) 28%, transparent); }
+@media (max-width: 560px) { .pal-switch__label { display: none; } .pal-switch--fixed { left: 12px; bottom: 12px; } }
+@media (prefers-reduced-motion: reduce) { .pal-switch button { transition: none; } }
+
+/* Свёрнутый переключатель: круглая кнопка 44×44 с двумя цветами текущей палитры; по нажатию разворачивается ряд. */
+.pal-float { position: relative; display: inline-block; }
+.pal-float--fixed { position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 90; }
+@media (max-width: 560px) { .pal-float--fixed { left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); } }
+.pal-float__toggle { display: block; box-sizing: border-box; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: conic-gradient(var(--a) 0 50%, var(--b) 50% 100%); box-shadow: inset 0 0 0 3px var(--c), 0 8px 24px -8px color-mix(in srgb, var(--p-shadow) 40%, transparent); transition: transform 0.2s var(--ease, ease); }
+.pal-float__toggle:hover { transform: scale(1.06); }
+.pal-float__toggle:focus-visible { outline: 2px solid var(--p-ink); outline-offset: 3px; }
+.pal-float .pal-switch { position: absolute; left: calc(100% + 8px); bottom: 0; }
+.pal-float .pal-switch[hidden] { display: none; }
+.pal-float .pal-switch--fixed { position: absolute; left: calc(100% + 8px); bottom: 0; }
+.pal-float__toggle[hidden] { display: none; }
+/* В шапке (dock): кнопка 40×40 рядом с меню, ряд раскрывается под ней, по правому краю. */
+.pal-float--dock { flex: none; }
+.pal-float--dock .pal-float__toggle { width: 40px; height: 40px; }
+.pal-float--dock .pal-switch { left: auto; right: 0; bottom: auto; top: calc(100% + 12px); z-index: 5; box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--p-shadow) 40%, transparent); }
+/* В меню (dock inline): ряд кружков стоит в потоке, кнопки нет. */
+.pal-float--inline { display: block; }
+.pal-float--inline .pal-switch { position: static; }
+@media (prefers-reduced-motion: reduce) { .pal-float__toggle { transition: none; } }

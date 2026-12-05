@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASTRO VR — двенадцать вариантов сайта</title>
+<link rel="stylesheet" href="shared/base.css">
+<style>
+  :root { --bg: #1d0a4d; --panel: #2a1270; --line: rgba(233, 222, 255, 0.16); --text: #f3ecff; --soft: #c9b9f2; --accent: #b7f03c; --ink: #1d0a4d; }
+  html { background: var(--bg); color: var(--text); scrollbar-color: #6a2cf0 var(--bg); }
+  ::selection { background: var(--accent); color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  .page { max-width: 1240px; margin: 0 auto; padding: 56px 32px 80px; }
+  h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -0.02em; text-transform: uppercase; max-width: 16ch; }
+  .lead { margin-top: 20px; max-width: 62ch; color: var(--soft); font-size: 18px; }
+  .list { margin-top: 56px; display: grid; gap: 20px; }
+  .variant { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: center; padding: 20px; border: 1px solid var(--line); border-radius: 24px; background: var(--panel); text-decoration: none; transition: border-color 0.3s var(--ease), transform 0.3s var(--ease); }
+  .variant:hover { border-color: var(--accent); }
+  .variant:active { transform: scale(0.995); }
+  .variant:nth-child(even) .shot { order: 2; }
+  .shot { aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #150739; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .variant h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.1; }
+  .variant h2 span { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 12px; }
+  .variant p { margin-top: 12px; color: var(--soft); max-width: 52ch; }
+  .variant dl { margin-top: 16px; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 15px; }
+  .variant dt { color: var(--soft); }
+  .variant dd { color: var(--text); }
+  .open { display: inline-block; margin-top: 20px; padding: 12px 24px; border-radius: 999px; background: var(--accent); color: var(--ink); font-weight: 600; }
+  .notes { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; color: var(--soft); font-size: 16px; border-top: 1px solid var(--line); padding-top: 32px; }
+  .notes h3 { font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--text); margin-bottom: 8px; }
+  .series { margin-top: 72px; font-family: var(--font-display); font-weight: 700; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.1; text-transform: uppercase; }
+  .series + p { margin-top: 12px; max-width: 66ch; color: var(--soft); }
+  .list { margin-top: 32px; }
+  .styles { margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .style { display: flex; flex-direction: column; padding: 12px 12px 20px; border: 1px solid var(--line); border-radius: 24px; background: var(--panel); }
+  .style .shot { display: block; }
+  .style h3 { margin: 16px 8px 0; font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.15; }
+  .style h3 a { text-decoration: none; }
+  .style h3 a:hover { color: var(--accent); }
+  .style h3 span { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+  .style p { margin: 8px 8px 0; color: var(--soft); font-size: 15px; flex: 1; }
+  .pals { margin: 16px 8px 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--soft); }
+  .pals a { width: 32px; height: 32px; border-radius: 50%; background: conic-gradient(var(--a) 0 50%, var(--b) 50% 100%); box-shadow: inset 0 0 0 3px var(--c), 0 0 0 1px var(--line); transition: transform 0.2s var(--ease); }
+  .pals a:hover { transform: scale(1.1); }
+  .palettes { margin-top: 24px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .palettes div { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); font-size: 13px; }
+  .palettes i { display: block; height: 40px; }
+  .palettes b { display: block; padding: 8px 12px 12px; font-weight: 500; color: var(--text); background: var(--panel); }
+  @media (max-width: 980px) { .styles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .palettes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .styles { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .pals a, .variant { transition: none; } }
+  @media (max-width: 760px) { .page { padding: 32px 16px 56px; } .variant { grid-template-columns: 1fr; gap: 16px; padding: 12px 12px 20px; } .variant:nth-child(even) .shot { order: 0; } .variant > div:last-child { padding: 0 8px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>ASTRO VR: двенадцать вариантов сайта</h1>
+  <p class="lead">Один и тот же контент и рабочий калькулятор, двенадцать разных обликов: пять моих идей и семь стилей с ваших фото, каждый в пяти палитрах из видео. Везде живые 3D-герои на исходных моделях Meshy: они поворачиваются и шагают от прокрутки страницы.</p>
+
+  <h2 class="series">Пять идей в цветах трейлера</h2>
+  <p>Каждая построена вокруг своей метафоры и своей сцены на прокрутке.</p>
+  <div class="list">
+    <a class="variant" href="v1-box/">
+      <div class="shot"><img src="_shots/v1.jpg" alt="Первый экран варианта «Коробка героя»" width="1440" height="900" loading="lazy"></div>
+      <div>
+        <h2><span>1</span>Коробка героя</h2>
+        <p>Сайт как коробка с коллекционной фигуркой: гость распаковывает праздник.</p>
+        <dl><dt>Фон</dt><dd>солнечно-жёлтый картон</dd><dt>На скролле</dt><dd>коробка поворачивается и открывается, герой выходит шагом</dd></dl>
+        <span class="open">Открыть вариант</span>
+      </div>
+    </a>
+    <a class="variant" href="v2-trailer/">
+      <div class="shot"><img src="_shots/v2.jpg" alt="Первый экран варианта «Трейлер»" width="1440" height="900" loading="lazy"></div>
+      <div>
+        <h2><span>2</span>Трейлер</h2>
+        <p>Страница как трейлер, который зритель проматывает сам колесом мыши.</p>
+        <dl><dt>Фон</dt><dd>ночной фиолетовый, кольца из ролика</dd><dt>На скролле</dt><dd>покадровая прокрутка трейлера, выход героев, киноплёнка восьми игр</dd></dl>
+        <span class="open">Открыть вариант</span>
+      </div>
+    </a>
+    <a class="variant" href="v3-posters/">
+      <div class="shot"><img src="_shots/v3.jpg" alt="Первый экран варианта «Афиши»" width="1440" height="900" loading="lazy"></div>
+      <div>
+        <h2><span>3</span>Афиши</h2>
+        <p>Каждый раздел — афиша одного плоского цвета с героем в центре.</p>
+        <dl><dt>Фон</dt><dd>лайм, бирюза, розовый, жёлтый, фиолет</dd><dt>На скролле</dt><dd>афиши откидываются стопкой, герой делает оборот</dd></dl>
+        <span class="open">Открыть вариант</span>
+      </div>
+    </a>
+    <a class="variant" href="v4-kiosk/">
+      <div class="shot"><img src="_shots/v4.jpg" alt="Первый экран варианта «Киоск»" width="1440" height="900" loading="lazy"></div>
+      <div>
+        <h2><span>4</span>Киоск</h2>
+        <p>Всё, что продаёт ASTRO, видно сразу, как на витрине.</p>
+        <dl><dt>Фон</dt><dd>кремовая бумага, три краски</dd><dt>На скролле</dt><dd>ячейки переворачиваются как табло, барабан игр, касса печатает чек</dd></dl>
+        <span class="open">Открыть вариант</span>
+      </div>
+    </a>
+    <a class="variant" href="v5-lobby/">
+      <div class="shot"><img src="_shots/v5.jpg" alt="Первый экран варианта «Лобби»" width="1440" height="900" loading="lazy"></div>
+      <div>
+        <h2><span>5</span>Лобби: выбери героя</h2>
+        <p>Сайт начинается как игра: выбранный герой проходит страницу вместе с гостем.</p>
+        <dl><dt>Фон</dt><dd>светлое мятно-небесное лобби</dd><dt>На скролле</dt><dd>герой идёт рядом с контентом, сайт перекрашивается в его цвет</dd></dl>
+        <span class="open">Открыть вариант</span>
+      </div>
+    </a>
+  </div>
+
+  <h2 class="series">Семь стилей с ваших фото</h2>
+  <p>Кружки под карточкой открывают стиль сразу в нужной палитре. На самой странице палитра переключается в левом нижнем углу и запоминается при переходе между стилями.</p>
+  <div class="palettes" id="palettes"></div>
+  <div class="styles" id="styles"></div>
+
+  <div class="notes">
+    <div><h3>Палитры</h3><p>Пять сочетаний с вашего видео, коды сняты с кадров. В семи стилях переключаются на странице; пять первых идей остаются в цветах трейлера.</p></div>
+    <div><h3>Что настоящее</h3><p>Тарифы и цены с astro-vr.ru, игры ASTRO Games и квесты Майнкрафт VR, статьи блога, контакты.</p></div>
+    <div><h3>Что черновик</h3><p>Список обычных VR-игр и карточки товаров без цен: пришлите свои, заменим в одном файле для всех вариантов.</p></div>
+    <div><h3>Калькулятор</h3><p>Подбирает тариф по формату, числу гостей и часам, показывает цену «от». Точную сумму считает менеджер по заявке.</p></div>
+  </div>
+</main>
+<script type="module">
+import { PALETTES } from './shared/palette.js';
+const STYLES = [
+  ['s1-soft3d', 'Soft 3D', 'Спокойный холст, цветная «капля» с крупным заголовком, герой выходит за её край.'],
+  ['s2-brutal', 'Необрутализм', 'Толстая обводка, жёсткие тени, кнопки-блоки и наклейки-звёзды.'],
+  ['s3-realism', '3D Soft Realism', 'Сцены из игр во весь экран, герои на разной глубине, матовые панели.'],
+  ['s4-dark', 'Тёмный с подъёмом слоёв', 'Чёрная основа, яркие плитки акцента, герой вылеплен светом.'],
+  ['s5-glass', 'Жидкое стекло', 'Матовые стеклянные панели поверх сцен, герой проходит за стеклом.'],
+  ['s6-bento', 'Бенто', 'Вся страница из ячеек разного размера, ячейка разрастается в раздел.'],
+  ['s7-clay', 'Клей (пластилин)', 'Мягкие надутые плитки и кнопки-подушки, герой стоит на плитке.'],
+];
+document.getElementById('palettes').innerHTML = PALETTES.map((p) =>
+  `<div><i style="background:linear-gradient(90deg, ${p.bg} 0 25%, ${p.surface} 25% 50%, ${p.accent} 50% 75%, ${p.accent2} 75% 100%)"></i><b>${p.name}</b></div>`).join('');
+document.getElementById('styles').innerHTML = STYLES.map(([dir, name, text], i) => `
+  <article class="style">
+    <a class="shot" href="${dir}/" aria-label="Открыть стиль «${name}»"><img src="_shots/s${i + 1}.jpg" alt="Первый экран стиля «${name}»" width="1200" height="750" loading="lazy"></a>
+    <h3><a href="${dir}/"><span>${i + 6}</span>${name}</a></h3>
+    <p>${text}</p>
+    <div class="pals" role="group" aria-label="Палитры стиля «${name}»">${PALETTES.map((p) =>
+      `<a href="${dir}/?p=${p.id}" title="${p.name}" aria-label="${name}, палитра «${p.name}»" style="--a:${p.accent};--b:${p.accent2};--c:${p.bg}"></a>`).join('')}</div>
+  </article>`).join('');
+</script>
+</body>
+</html>

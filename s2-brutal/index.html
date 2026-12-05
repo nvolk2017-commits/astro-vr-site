@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ru" data-palette="oat">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASTRO VR — выездной VR-праздник в Москве</title>
+<meta name="description" content="Выездной VR на день рождения и корпоратив в Москве. Привозим автономные шлемы, свои игры ASTRO Games и Майнкрафт VR, оператор ведёт раунды. Калькулятор тарифов.">
+<meta name="theme-color" content="#f3ece4">
+<script>document.documentElement.classList.add('js');try{var p=new URLSearchParams(location.search).get('p')||localStorage.getItem('astro-palette');if(p)document.documentElement.dataset.palette=p}catch(e){}</script>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/palettes.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"../shared/vendor/three.module.min.js","three/addons/":"../shared/vendor/jsm/"}}</script>
+<link rel="preload" as="image" href="../shared/img/m-cat-pose.webp">
+<link rel="modulepreload" href="../shared/vendor/three.module.min.js">
+<link rel="modulepreload" href="../shared/hero3d.js">
+<link rel="modulepreload" href="../shared/vendor/jsm/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="../shared/vendor/jsm/loaders/DRACOLoader.js">
+<link rel="modulepreload" href="../shared/vendor/jsm/environments/RoomEnvironment.js">
+<link rel="preload" as="fetch" href="../shared/models/cat.glb" crossorigin fetchpriority="high">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="ASTRO VR, в начало страницы"><span>ASTRO</span><b>VR</b></a>
+  <nav class="nav__links" id="nav-links" aria-label="Разделы сайта"></nav>
+  <a class="nav__phone" id="nav-phone" href="tel:+79260270026">+7 926 027 00 26</a>
+  <a class="btn btn--sm nav__cta" href="#calc">Рассчитать праздник</a>
+  <button class="btn btn--sm btn--plain nav__menu" id="nav-menu" type="button" aria-expanded="false" aria-controls="nav-links">Меню</button>
+</header>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="hero-shadows" aria-hidden="true"></div>
+
+<main id="main">
+
+  <!-- Первый экран -->
+  <section class="hero" id="top">
+    <div class="hero__text">
+      <p class="tagline"><span class="pill pill--2">Выездной VR</span><span class="pill">Москва</span></p>
+      <h1>VR-праздник <span class="h1__line">приезжает</span> <em class="plaque">к вам</em></h1>
+      <p class="lead" id="about"></p>
+      <div class="actions">
+        <a class="btn" href="#calc">Рассчитать праздник</a>
+        <a class="btn btn--plain" href="#trailer">Смотреть трейлер</a>
+      </div>
+    </div>
+
+    <div class="window zone zone--1" id="window">
+      <div class="window__bar">
+        <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="window__name" id="window-name" aria-live="polite">Кошка</span>
+        <div class="window__pick" id="window-pick" role="group" aria-label="Герой в окне"></div>
+      </div>
+      <div class="window__view" id="window-view">
+        <img class="window__fallback" id="window-fallback" src="../shared/img/m-cat-pose.webp" alt="Кошка, героиня игры «Галактические каникулы»" width="900" height="1300">
+        <div class="window__floor" id="window-floor"></div>
+      </div>
+      <span class="sticker sticker--age" id="sticker-age"></span>
+      <span class="sticker sticker--area"><b>от 4 м²</b> хватит для игры</span>
+    </div>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+  </section>
+
+  <!-- Закреплённая сцена: герой шагает по ступеням -->
+  <section class="steps" id="included" aria-labelledby="included-h">
+    <div class="steps__pin">
+      <div class="steps__head">
+        <h2 id="included-h">Что приезжает вместе с нами</h2>
+        <p>Всё это уже входит в стоимость выезда</p>
+      </div>
+      <ol class="stairs" id="stairs"></ol>
+      <div class="steps__count" aria-hidden="true"><b id="steps-count">1</b><span>из 5</span></div>
+      <img class="cut steps__cut" src="../shared/img/m-octopus-jump.webp" alt="" width="900" height="1200" loading="lazy">
+    </div>
+  </section>
+
+  <section class="band" aria-label="Коротко о выезде">
+    <dl class="facts" id="facts"></dl>
+    <div class="clients">
+      <h3 class="clients__h">С нами уже играли</h3>
+      <ul id="clients"></ul>
+    </div>
+  </section>
+
+  <!-- ASTRO Games -->
+  <section class="sec" id="astro-games" aria-labelledby="ag-h">
+    <div class="sec__head">
+      <h2 id="ag-h"><span class="plaque plaque--2">ASTRO</span> Games</h2>
+      <p class="lead" id="ag-lead"></p>
+    </div>
+    <dl class="specs" id="ag-facts"></dl>
+    <div class="formats" id="ag-formats"></div>
+    <h3 class="sub">Шесть миров на выбор</h3>
+    <div class="worlds" id="worlds"></div>
+  </section>
+
+  <!-- Галактические каникулы -->
+  <section class="sec sec--alt kan" id="kanikuly" aria-labelledby="kan-h">
+    <div class="kan__intro">
+      <div>
+        <p class="tagline"><span class="pill pill--1">Мир 06</span><span class="pill">Семейные мини-игры</span></p>
+        <h2 id="kan-h">Галактические каникулы</h2>
+        <p class="lead" id="kan-lead"></p>
+        <dl class="burstfacts" id="kan-facts"></dl>
+        <p class="versus" id="kan-teams"></p>
+      </div>
+      <figure class="tv card slap" id="trailer">
+        <video id="trailer-video" controls playsinline preload="none"></video>
+        <figcaption><b>Трейлер</b> 60 секунд, со звуком</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="deck" id="deck" aria-labelledby="deck-h">
+    <div class="deck__pin">
+      <div class="deck__stage zone zone--2">
+        <div class="deck__side">
+          <h3 id="deck-h">Восемь игр в одной колоде</h3>
+          <p class="deck__hint">Листайте страницу: карты перекладываются</p>
+          <div class="deck__nav" id="deck-nav" role="group" aria-label="Игры «Галактических каникул»"></div>
+          <div class="deck__plinth" id="plinth"><span>Инопланетянин</span></div>
+        </div>
+        <ol class="deck__pile" id="pile"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Майнкрафт VR -->
+  <section class="sec" id="minecraft" aria-labelledby="mc-h">
+    <div class="mc__top">
+      <div class="sec__head">
+        <h2 id="mc-h">Майнкрафт <span class="plaque">VR</span></h2>
+        <p class="lead" id="mc-lead"></p>
+        <dl class="specs specs--wrap" id="mc-facts"></dl>
+      </div>
+      <figure class="mc__hero card slap"><img id="mc-hero" src="../shared/img/mcq-hero.webp" alt="Игроки в мире Майнкрафт VR" width="1600" height="900" loading="lazy"></figure>
+    </div>
+    <h3 class="sub">Семь сюжетных квестов</h3>
+    <ol class="quests" id="quests"></ol>
+    <h3 class="sub">И три режима на победу</h3>
+    <div class="modes" id="modes"></div>
+  </section>
+
+  <!-- VR-игры -->
+  <section class="sec sec--alt" id="vr-games" aria-labelledby="vr-h">
+    <div class="vr__grid">
+      <div class="sec__head">
+        <h2 id="vr-h">VR-игры</h2>
+        <p class="lead" id="vr-lead"></p>
+        <p class="draft" id="vr-draft"><b>Черновик</b><span></span></p>
+      </div>
+      <ul class="games" id="vr-list"></ul>
+      <img class="cut vr__cut" src="../shared/img/m-bunny-jump.webp" alt="" width="900" height="1200" loading="lazy">
+    </div>
+  </section>
+
+  <!-- Товары -->
+  <section class="sec" id="products" aria-labelledby="pr-h">
+    <div class="sec__head">
+      <h2 id="pr-h">Товары</h2>
+      <p class="lead" id="pr-lead"></p>
+    </div>
+    <div id="pr-groups"></div>
+  </section>
+
+  <!-- Калькулятор -->
+  <section class="sec sec--alt calc" id="calc" aria-labelledby="calc-h">
+    <div class="calc__grid">
+      <div class="calc__left">
+        <div class="sec__head">
+          <h2 id="calc-h">Калькулятор тарифов</h2>
+          <p class="lead">Четыре ответа, и пульт подберёт тариф. Цена «от» указана за два часа, точную сумму посчитает менеджер</p>
+        </div>
+        <form class="pult card" id="pult" onsubmit="return false">
+          <fieldset>
+            <legend>Что празднуем</legend>
+            <div class="keys keys--2" id="k-type"></div>
+          </fieldset>
+          <fieldset>
+            <legend><label for="guests-n">Сколько гостей</label></legend>
+            <div class="stepper">
+              <button class="key key--sq" type="button" id="g-minus" aria-label="Меньше гостей">−</button>
+              <input class="stepper__val" id="guests-n" type="number" inputmode="numeric" min="4" max="300" value="12">
+              <button class="key key--sq" type="button" id="g-plus" aria-label="Больше гостей">+</button>
+              <input class="slider" id="guests-r" type="range" min="4" max="300" value="12" aria-label="Сколько гостей, ползунок">
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Сколько часов</legend>
+            <div class="stepper">
+              <button class="key key--sq" type="button" id="h-minus" aria-label="Меньше часов">−</button>
+              <output class="stepper__val" id="hours-out" aria-live="polite">2 часа</output>
+              <button class="key key--sq" type="button" id="h-plus" aria-label="Больше часов">+</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Во что играем</legend>
+            <div class="keys keys--3" id="k-program"></div>
+          </fieldset>
+        </form>
+      </div>
+      <div class="calc__right">
+        <div class="total zone zone--1" id="total" aria-live="polite">
+          <p class="total__label">Подходит тариф</p>
+          <p class="total__name" id="t-name"></p>
+          <p class="total__price" id="t-price"></p>
+          <p class="total__tag" id="t-tag"></p>
+          <ul class="total__list" id="t-list"></ul>
+          <ul class="total__notes" id="t-notes"></ul>
+          <div class="actions">
+            <a class="btn" id="t-send" target="_blank" rel="noopener">Отправить расчёт в Telegram</a>
+            <a class="total__phone" id="t-phone"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tariffs">
+      <h3 class="sub">Все тарифы, минимум 2 часа</h3>
+      <ul id="tariffs"></ul>
+    </div>
+  </section>
+
+  <!-- Статьи -->
+  <section class="sec" id="articles" aria-labelledby="ar-h">
+    <div class="sec__head">
+      <h2 id="ar-h">Статьи</h2>
+      <p class="lead">Пишем о том, как устроен VR и как выбрать формат для праздника</p>
+    </div>
+    <ul class="articles" id="ar-list"></ul>
+    <div class="extra">
+      <div class="faq">
+        <h3 class="sub">Частые вопросы</h3>
+        <div id="faq"></div>
+      </div>
+      <aside class="partners zone zone--2 slap" aria-labelledby="pa-h">
+        <h3 id="pa-h"></h3>
+        <p id="pa-text"></p>
+        <a class="btn" id="pa-link" target="_blank" rel="noopener">Условия для агентств</a>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="contacts">
+  <div class="foot__cuts" aria-hidden="true" id="foot-cuts"></div>
+  <div class="foot__in">
+    <p class="foot__slogan" id="f-slogan"></p>
+    <div class="foot__row">
+      <a class="foot__phone" id="f-phone"></a>
+      <a class="btn" href="#calc">Рассчитать праздник</a>
+      <a class="btn btn--plain" id="f-tg" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn btn--plain" id="f-max" target="_blank" rel="noopener">MAX</a>
+    </div>
+    <ul class="foot__legal" id="f-legal"></ul>
+    <p class="foot__copy" id="f-copy"></p>
+  </div>
+</footer>
+</body>
+</html>
