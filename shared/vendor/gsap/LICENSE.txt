@@ -1,0 +1,12 @@
+GSAP 3.15.1 (npm package "gsap", homepage https://gsap.com)
+
+License as stated in the package (package.json, field "license"):
+  Standard 'no charge' license: https://gsap.com/standard-license
+
+From the package README.md, section "License":
+  GreenSock's standard "no charge" license can be viewed at https://gsap.com/standard-license
+
+Copyright (c) 2008-2026, GreenSock. All rights reserved.
+
+Note: the npm package 3.15.1 contains no separate LICENSE file. The full license text
+is published at the URL above; copy it here verbatim when it is saved from that page.

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ASTRO Конструктор</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="editor/editor.css">
+</head>
+<body class="ed-body">
+<div class="ed-stub" id="stub">
+  <div class="ed-stub__box">
+    <p class="ed-logo__text">ASTRO Конструктор</p>
+    <p class="ed-text">Откройте на компьютере. Редактор работает от 1100 пикселей по ширине.</p>
+  </div>
+</div>
+
+<div class="ed-app" id="app" hidden>
+  <header class="ed-top">
+    <div class="ed-logo" aria-label="ASTRO Конструктор">
+      <span class="ed-logo__text">ASTRO<span class="ed-logo__rest"> Конструктор</span></span>
+    </div>
+    <input id="proj-name" class="ed-input ed-input--name" type="text" aria-label="Название проекта" maxlength="80">
+    <div class="ed-top__group">
+      <select id="page-select" class="ed-input ed-input--select ed-input--page" aria-label="Страница"></select>
+      <button id="btn-pages" class="ed-btn ed-btn--small" type="button">Страницы</button>
+    </div>
+    <div class="ed-top__group" role="group" aria-label="История правок">
+      <button id="btn-undo" class="ed-icon-btn" type="button"></button>
+      <button id="btn-redo" class="ed-icon-btn" type="button"></button>
+    </div>
+    <div class="ed-seg" id="widths" role="radiogroup" aria-label="Ширина холста">
+      <button class="ed-seg__btn" type="button" data-w="1440" role="radio" aria-checked="true">1440</button>
+      <button class="ed-seg__btn" type="button" data-w="768" role="radio" aria-checked="false">768</button>
+      <button class="ed-seg__btn" type="button" data-w="390" role="radio" aria-checked="false">390</button>
+    </div>
+    <span id="save-state" class="ed-save" role="status" aria-live="polite"></span>
+    <div class="ed-top__end">
+      <button id="btn-help" class="ed-btn ed-btn--ghost ed-btn--fold" type="button" aria-label="Справка">Справка</button>
+      <button id="btn-projects" class="ed-btn ed-btn--ghost" type="button">Проекты</button>
+      <button id="btn-preview" class="ed-btn ed-btn--fold" type="button" aria-label="Предпросмотр">Предпросмотр</button>
+      <button id="btn-site" class="ed-btn ed-btn--fold" type="button" aria-label="Настройки сайта">Настройки сайта</button>
+      <button id="btn-export" class="ed-btn ed-btn--primary" type="button">Выгрузить</button>
+    </div>
+  </header>
+  <div class="ed-workspace">
+    <main class="ed-main" id="main">
+      <div class="ed-canvas-host" id="canvas-host"></div>
+    </main>
+    <aside class="ed-panel" id="panel" aria-label="Настройки выбранного блока"></aside>
+  </div>
+</div>
+
+<div class="ed-start" id="start" hidden></div>
+
+<script type="module" src="editor/app.js"></script>
+</body>
+</html>
